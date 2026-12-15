@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="巴适小集 · 登录与注册，在一幅水墨长卷里开启成都好物之旅。">
+    <title>登录 / 注册 · 巴适小集</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body class="ink-page">
+
+    <!-- 顶部：极简题头 -->
+    <header class="ink-head">
+        <a href="index.html" class="ink-logo" aria-label="返回巴适小集首页">
+            <span class="logo-mark">巴</span>
+            <span class="logo-text">巴适小集</span>
+        </a>
+        <a href="index.html" class="ink-back">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            返回首页
+        </a>
+    </header>
+
+    <!-- 主体：左题记、右表单，直接落在水墨留白上 -->
+    <main class="ink-main">
+
+        <section class="ink-copy" aria-label="品牌题记">
+            <p class="ink-seal" aria-hidden="true">巴适</p>
+            <h1 class="ink-copy__title">一物一食<br>巴适得很</h1>
+            <p class="ink-copy__sub">弘扬中国传统文化 · 蜀地非遗与川味风物</p>
+
+            <ul class="ink-copy__list">
+                <li><span class="ink-copy__no">壹</span>非遗手作，产地直发</li>
+                <li><span class="ink-copy__no">贰</span>会员专享，专属客服</li>
+                <li><span class="ink-copy__no">叁</span>三十天无忧退换</li>
+            </ul>
+        </section>
+
+        <section class="ink-panel" aria-label="登录与注册">
+            <div class="ink-panel__inner">
+
+                <header class="auth__head">
+                    <h2 class="auth__title" id="authTitle">欢迎回来</h2>
+                    <p class="auth__subtitle" id="authSubtitle">登录后同步你的收藏与购物车记录</p>
+                </header>
+
+                <div class="auth__tabs" role="tablist" aria-label="登录或注册">
+                    <button type="button" class="auth-tab is-active" data-mode="login" role="tab" aria-selected="true">登录</button>
+                    <button type="button" class="auth-tab" data-mode="register" role="tab" aria-selected="false">注册</button>
+                    <span class="auth-tabs__ink" aria-hidden="true"></span>
+                </div>
+
+                <div class="auth__alert" id="authAlert" role="alert" aria-live="polite"></div>
+
+                <!-- ============ 登录表单 ============ -->
+                <form class="auth-form" id="loginForm" novalidate>
+                    <div class="field">
+                        <label class="field__label" for="loginAccount">昵称 / 手机号</label>
+                        <div class="field__control">
+                            <svg class="field__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                            <input type="text" id="loginAccount" name="account" placeholder="请输入昵称或手机号"
+                                   autocomplete="username" spellcheck="false" enterkeyhint="next">
+                        </div>
+                        <span class="field__error" id="loginAccountError"></span>
+                    </div>
+
+                    <div class="field">
+                        <label class="field__label" for="loginPassword">密码</label>
+                        <div class="field__control">
+                            <svg class="field__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="4" y="10" width="16" height="11" rx="2"></rect>
+                                <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+                            </svg>
+                            <input type="password" id="loginPassword" name="password" placeholder="请输入密码"
+                                   autocomplete="current-password" enterkeyhint="go">
+                            <button type="button" class="field__eye" data-target="loginPassword" aria-label="显示密码">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                    <line class="eye-slash" x1="4" y1="20" x2="20" y2="4"></line>
+                                </svg>
+                            </button>
+                        </div>
+                        <span class="field__error" id="loginPasswordError"></span>
+                    </div>
+
+                    <div class="auth__row">
+                        <label class="auth-check">
+                            <input type="checkbox" id="rememberMe" checked>
+                            <span class="auth-check__box" aria-hidden="true"></span>
+                            <span class="auth-check__text">记住我 7 天</span>
+                        </label>
+                        <button type="button" class="auth__link auth__link--btn" id="forgotLink">忘记密码？</button>
+                    </div>
+
+                    <button type="submit" class="btn btn--primary auth__submit" id="loginSubmit">登录</button>
+
+                    <p class="auth__switch">
+                        还没有账号？
+                        <button type="button" class="auth__switch-btn" data-mode="register">立即注册</button>
+                    </p>
+                </form>
+
+                <!-- ============ 注册表单 ============ -->
+                <form class="auth-form" id="registerForm" novalidate hidden>
+                    <div class="field">
+                        <label class="field__label" for="regName">昵称</label>
+                        <div class="field__control">
+                            <svg class="field__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                            <input type="text" id="regName" name="name" placeholder="2–16 位中文、字母或数字"
+                                   autocomplete="name" spellcheck="false" enterkeyhint="next">
+                        </div>
+                        <span class="field__error" id="regNameError"></span>
+                    </div>
+
+                    <div class="field">
+                        <label class="field__label" for="regPhone">手机号</label>
+                        <div class="field__control">
+                            <svg class="field__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="6" y="2" width="12" height="20" rx="2.5"></rect>
+                                <line x1="10" y1="18" x2="14" y2="18"></line>
+                            </svg>
+                            <input type="tel" id="regPhone" name="phone" placeholder="请输入 11 位手机号"
+                                   autocomplete="tel" inputmode="numeric" maxlength="11" enterkeyhint="next">
+                        </div>
+                        <span class="field__error" id="regPhoneError"></span>
+                    </div>
+
+                    <div class="field">
+                        <label class="field__label" for="regPassword">密码</label>
+                        <div class="field__control">
+                            <svg class="field__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="4" y="10" width="16" height="11" rx="2"></rect>
+                                <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+                            </svg>
+                            <input type="password" id="regPassword" name="password" placeholder="6–20 位，需含字母和数字"
+                                   autocomplete="new-password" enterkeyhint="next">
+                            <button type="button" class="field__eye" data-target="regPassword" aria-label="显示密码">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                    <line class="eye-slash" x1="4" y1="20" x2="20" y2="4"></line>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="auth-strength" id="strength" hidden aria-hidden="true">
+                            <span></span><span></span><span></span>
+                            <em></em>
+                        </div>
+                        <span class="field__error" id="regPasswordError"></span>
+                    </div>
+
+                    <div class="field">
+                        <label class="field__label" for="regConfirm">确认密码</label>
+                        <div class="field__control">
+                            <svg class="field__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            <input type="password" id="regConfirm" name="confirm" placeholder="请再次输入密码"
+                                   autocomplete="new-password" enterkeyhint="done">
+                        </div>
+                        <span class="field__error" id="regConfirmError"></span>
+                    </div>
+
+                    <label class="auth-check auth-check--agree">
+                        <input type="checkbox" id="regAgree">
+                        <span class="auth-check__box" aria-hidden="true"></span>
+                        <span class="auth-check__text">我已阅读并同意《用户协议》与《隐私政策》</span>
+                    </label>
+
+                    <button type="submit" class="btn btn--primary auth__submit" id="registerSubmit">创建账号</button>
+
+                    <p class="auth__switch">
+                        已有账号？
+                        <button type="button" class="auth__switch-btn" data-mode="login">直接登录</button>
+                    </p>
+                </form>
+
+                <p class="auth__legal">
+                    本页为纯前端演示，账号与密码以加密形式保存在本机浏览器，不会上传到任何服务器。
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 忘记密码：本地演示的找回流程界面 -->
+    <div class="auth-modal" id="forgotModal" role="dialog" aria-modal="true" aria-labelledby="forgotTitle" hidden>
+        <div class="auth-modal__mask" data-close="1"></div>
+        <div class="auth-modal__box" role="document">
+            <button type="button" class="auth-modal__close" id="forgotClose" aria-label="关闭">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                </svg>
+            </button>
+
+            <h3 class="auth-modal__title" id="forgotTitle">找回密码</h3>
+            <p class="auth-modal__sub">输入注册时使用的手机号，验证后重设密码</p>
+
+            <div class="field">
+                <label class="field__label" for="forgotPhone">手机号</label>
+                <div class="field__control">
+                    <svg class="field__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="6" y="2" width="12" height="20" rx="2.5"></rect>
+                        <line x1="10" y1="18" x2="14" y2="18"></line>
+                    </svg>
+                    <input type="tel" id="forgotPhone" placeholder="请输入 11 位手机号"
+                           inputmode="numeric" maxlength="11" autocomplete="tel">
+                </div>
+                <span class="field__error" id="forgotPhoneError"></span>
+            </div>
+
+            <div class="auth-modal__code">
+                <div class="field">
+                    <label class="field__label" for="forgotCode">短信验证码</label>
+                    <div class="field__control">
+                        <input type="text" id="forgotCode" placeholder="6 位验证码" maxlength="6" inputmode="numeric">
+                    </div>
+                    <span class="field__error" id="forgotCodeError"></span>
+                </div>
+                <button type="button" class="auth-modal__send" id="forgotSend">获取验证码</button>
+            </div>
+
+            <button type="button" class="btn btn--primary auth__submit" id="forgotSubmit">重设密码</button>
+            <p class="auth-modal__back">想起密码了？<button type="button" class="auth__switch-btn" id="forgotBack">返回登录</button></p>
+        </div>
+    </div>
+
+    <!-- 页脚：版权与联系方式 -->
+    <footer class="ink-foot">
+        <p class="ink-foot__line">
+            © 2026 巴适小集 · 新中式现代电商 &nbsp;|&nbsp;
+            设计与制作：邱荣杰 243817311721 &nbsp;|&nbsp;
+            联系：service@guofeng.cn &nbsp;|&nbsp; 028-8888 8888
+        </p>
+    </footer>
+
+    <script src="js/auth.js"></script>
+</body>
+</html>

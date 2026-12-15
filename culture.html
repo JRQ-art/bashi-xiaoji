@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="巴适小集 · 蜀锦与茶：成都代表性非物质文化遗产一览，从蜀锦蜀绣到盖碗茶。">
+    <title>锦与茶 · 蜀地风物 | 巴适小集</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+    <!-- 顶部导航栏（与首页统一模板） -->
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="nav">
+                <a href="index.html" class="nav__logo">
+                    <span class="logo-mark">巴</span>
+                    <span class="logo-text">巴适小集</span>
+                </a>
+                <ul class="nav__menu">
+                    <li><a href="index.html" class="nav__link">首页</a></li>
+                    <li><a href="culture.html" class="nav__link" aria-current="page">非遗文化</a></li>
+                    <li><a href="food.html" class="nav__link">川味食单</a></li>
+                    <li><a href="index.html#spots" class="nav__link">全部商品</a></li>
+                    <li><a href="about.html" class="nav__link">关于我们</a></li>
+                </ul>
+                <div class="nav__actions">
+                    <div class="search-box">
+                        <label class="search-label" for="site-search">搜索商品</label>
+                        <input type="search" id="site-search" class="search__input" placeholder="搜索商品、美食..." autocomplete="off">
+                        <button type="button" class="search__btn" aria-label="搜索">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="nav__user" id="navUser"></div>
+                                        <button type="button" class="nav__bgm" id="bgmBtn" aria-label="播放背景音乐" aria-pressed="false" title="播放：《兰亭序》">
+                        <svg class="nav__bgm-icon nav__bgm-icon--play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M9 18V6l10-2v12"></path>
+                            <circle cx="6.5" cy="18" r="2.5"></circle>
+                            <circle cx="16.5" cy="16" r="2.5"></circle>
+                        </svg>
+                        <svg class="nav__bgm-icon nav__bgm-icon--pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                            <path d="M9.5 6v12"></path>
+                            <path d="M14.5 6v12"></path>
+                        </svg>
+                    </button>
+<a href="cart.html" class="nav__cart" id="cartBtn" aria-label="购物车">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M6 6h15l-1.5 9h-12z"></path>
+                            <path d="M6 6l-1.5-3H2"></path>
+                            <circle cx="9" cy="20" r="1.4"></circle>
+                            <circle cx="18" cy="20" r="1.4"></circle>
+                        </svg>
+                        <span class="nav__cart-badge" id="cartBadge">0</span>
+                    </a>
+                    <button type="button" class="nav__more" aria-label="更多">≡</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- 页面头图 -->
+        <section class="page-hero page-hero--culture">
+            <div class="container page-hero__inner">
+                <nav class="crumb" aria-label="面包屑">
+                    <a href="index.html">首页</a>
+                    <span>/</span>
+                    <span>非遗文化</span>
+                </nav>
+                <h1 class="page-hero__title">锦与茶</h1>
+                <p class="page-hero__sub">
+                    一梭一线织千年，一碗一盖见成都。蜀地的手艺不在博物馆的玻璃柜里，而在街巷、茶铺与日常。
+                </p>
+            </div>
+        </section>
+
+        <div class="page-body">
+            <div class="container">
+
+                <!-- 蜀锦 -->
+                <section class="page-section" aria-label="蜀锦">
+                    <div class="split">
+                        <div class="split__media">
+                            <img src="images/kuanzhai.jpg" alt="青砖灰瓦的成都老街" loading="lazy">
+                        </div>
+                        <div class="split__text">
+                            <span class="section-eyebrow">CHAPTER 01</span>
+                            <h2 class="page-section__title">蜀锦：寸锦寸金</h2>
+                            <p>
+                                蜀锦起于秦汉，盛于唐宋，与南京云锦、苏州宋锦、广西壮锦并称中国四大名锦。
+                                它以经线起花、纬线显花，一匹锦要过几十道工序，故有“寸锦寸金”之说。
+                            </p>
+                            <p>
+                                今天的成都，仍有匠人在老织机上复原唐代团花纹样。我们把这些纹样做成丝巾与茶席，
+                                让两千年前的经纬，重新落到今人的案头。
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 三张卡片 -->
+                <section class="page-section" aria-label="成都手艺">
+                    <div class="page-section__head">
+                        <span class="section-eyebrow">CHAPTER 02</span>
+                        <h2 class="page-section__title">三件成都手艺</h2>
+                        <p class="page-section__desc">从织机、绣绷到茶桌，三件手艺撑起了蜀地生活的骨架。</p>
+                    </div>
+
+                    <div class="tile-grid">
+                        <article class="tile">
+                            <img src="images/wenshu.jpg" alt="文殊院飞檐与香炉" loading="lazy">
+                            <div class="tile__body">
+                                <p class="tile__meta">传统技艺</p>
+                                <h3 class="tile__title">蜀锦织造</h3>
+                                <p class="tile__text">经纬起花，一匹锦数十道工序，纹样多取团花、对禽、瑞兽，配色以朱、青、金为主。</p>
+                            </div>
+                        </article>
+                        <article class="tile">
+                            <img src="images/renmin.jpg" alt="人民公园湖畔的老茶馆" loading="lazy">
+                            <div class="tile__body">
+                                <p class="tile__meta">传统茶馆</p>
+                                <h3 class="tile__title">盖碗茶</h3>
+                                <p class="tile__text">盖为天、托为地、碗为人。一揭一盖之间，茶叶沉浮，是成都人最日常的仪式。</p>
+                            </div>
+                        </article>
+                        <article class="tile">
+                            <img src="images/jinli.jpg" alt="锦里古街夜色红灯笼" loading="lazy">
+                            <div class="tile__body">
+                                <p class="tile__meta">传统美术</p>
+                                <h3 class="tile__title">蜀绣</h3>
+                                <p class="tile__text">针法逾百种，以晕针、铺针见长。芙蓉鲤鱼、熊猫竹石，都是蜀绣的经典题材。</p>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- 数据表格 -->
+                <section class="page-section" aria-label="成都非遗一览">
+                    <div class="page-section__head">
+                        <span class="section-eyebrow">CHAPTER 03</span>
+                        <h2 class="page-section__title">成都代表性非遗一览</h2>
+                        <p class="page-section__desc">下表整理了几项与成都生活紧密相关的国家级非物质文化遗产，便于按类别检索。</p>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">项目名称</th>
+                                    <th scope="col">类别</th>
+                                    <th scope="col">入选批次</th>
+                                    <th scope="col">一句话说明</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>蜀锦织造技艺</td>
+                                    <td>传统技艺</td>
+                                    <td>2006 第一批</td>
+                                    <td>中国四大名锦之一，经线起花、纬线显花</td>
+                                </tr>
+                                <tr>
+                                    <td>蜀绣</td>
+                                    <td>传统美术</td>
+                                    <td>2006 第一批</td>
+                                    <td>中国四大名绣之一，针法逾百种</td>
+                                </tr>
+                                <tr>
+                                    <td>川剧</td>
+                                    <td>传统戏剧</td>
+                                    <td>2006 第一批</td>
+                                    <td>变脸、吐火绝技，唱腔高亢清亮</td>
+                                </tr>
+                                <tr>
+                                    <td>成都漆艺</td>
+                                    <td>传统技艺</td>
+                                    <td>2006 第一批</td>
+                                    <td>雕填、隐花、描金，器物温润有光泽</td>
+                                </tr>
+                                <tr>
+                                    <td>成都银花丝制作技艺</td>
+                                    <td>传统技艺</td>
+                                    <td>2008 第二批</td>
+                                    <td>“无胎成形”，银丝细如发</td>
+                                </tr>
+                                <tr>
+                                    <td>成都糖画</td>
+                                    <td class="is-accent">传统美术</td>
+                                    <td>2008 第二批</td>
+                                    <td>以糖为墨、以勺为笔，转盘定图</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="table-note">资料整理自国家级非物质文化遗产代表性项目名录，仅作文化普及用途。</p>
+                </section>
+
+                <!-- 视频 -->
+                <section class="page-section" aria-label="非遗影像">
+                    <div class="page-section__head">
+                        <span class="section-eyebrow">CHAPTER 04</span>
+                        <h2 class="page-section__title">非遗影像</h2>
+                        <p class="page-section__desc">播放一段蜀绣非遗纪录短片：国家级代表性传承人康宁的针法与作品。</p>
+                    </div>
+
+                    <div class="video-card">
+                        <!-- 知识点：先用封面图占位，点击后才注入 <video>，
+                             首屏不必加载 20MB 视频文件，网络慢时也不会出现空白黑块；
+                             视频文件已放在本站 video/ 目录，播放全程不跳转外部站点 -->
+                        <div class="video-card__frame" data-src="video/shuxiu.mp4">
+                            <button type="button" class="video-cover" aria-label="播放蜀绣非遗纪录短片">
+                                <img src="images/shuxiu-cover.jpg" alt="蜀绣传承人康宁在绷架前刺绣">
+                                <span class="video-cover__play" aria-hidden="true">▶</span>
+                                <span class="video-cover__meta">蜀绣 · 千针万线匠心妙手生花　05:41</span>
+                            </button>
+                        </div>
+                        <p class="video-card__cap">
+                            来源：哔哩哔哩 · 重庆市非遗保护中心　《“蜀绣”——千针万线匠心妙手生花，巴风蜀韵绣功誉满中华》　
+                            本页为课程演示，已将视频文件本地化，仅用于教学展示
+                        </p>
+                    </div>
+                </section>
+
+                <!-- 盖碗茶三步 -->
+                <section class="page-section" aria-label="盖碗茶的讲究">
+                    <div class="page-section__head">
+                        <span class="section-eyebrow">CHAPTER 05</span>
+                        <h2 class="page-section__title">盖碗茶的讲究</h2>
+                        <p class="page-section__desc">三步之间，见的是成都人“慢”的分寸。</p>
+                    </div>
+
+                    <ol class="steps">
+                        <li>
+                            <span class="steps__no">1</span>
+                            <div class="steps__body">
+                                <strong>揭盖</strong>
+                                <p>拇指与中指扣住碗沿，食指轻压碗盖，掀开一道缝——先闻香，后入口。</p>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="steps__no">2</span>
+                            <div class="steps__body">
+                                <strong>拨茶</strong>
+                                <p>用碗盖将浮叶轻轻拨向一侧，让茶汤澄清，也避免茶叶入口。</p>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="steps__no">3</span>
+                            <div class="steps__body">
+                                <strong>啜饮</strong>
+                                <p>托碟不端碗，小口啜饮。茶凉一分，味淡一分，讲究的是当下这一口。</p>
+                            </div>
+                        </li>
+                    </ol>
+                </section>
+
+                <blockquote class="quote-block">
+                    <p>“手艺不是守着旧样子，是让旧样子在今天还能用。”</p>
+                    <cite>—— 一位成都漆艺匠人</cite>
+                </blockquote>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container footer__inner">
+            <div class="footer__cols">
+                <div class="footer__col">
+                    <h3 class="footer__col-title">联系地址</h3>
+                    <div class="footer__contact">
+                        <strong>巴适小集</strong>
+                        四川省成都市锦江区春熙路<br>
+                        联系电话：028-8888 8888<br>
+                        服务邮箱：service@guofeng.cn
+                    </div>
+                </div>
+                <div class="footer__col">
+                    <h3 class="footer__col-title">站点导航</h3>
+                    <ul class="footer__links">
+                        <li><a href="index.html">首页</a></li>
+                        <li><a href="culture.html">非遗文化</a></li>
+                        <li><a href="food.html">川味食单</a></li>
+                        <li><a href="about.html">关于我们</a></li>
+                    </ul>
+                </div>
+                <div class="footer__col">
+                    <h3 class="footer__col-title">设计灵感</h3>
+                    <div class="footer__contact">
+                        锦与茶：从成都的织物与茶汤里取色<br>
+                        水墨铺底，宣纸留白，朱印落款<br>
+                        <a href="about.html#design">了解设计灵感</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p class="footer__author">设计与制作：邱荣杰　|　学号 243817311721　|　前端课程设计作品</p>
+                <p class="footer__copyright">© 2026 巴适小集 · 新中式现代电商 | 前端课程设计作品 · 保留所有权利</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="js/nav.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/pages.js"></script>
+    <script src="js/video.js"></script>
+    <audio id="bgm" src="audio/lantingxu.flac" loop preload="metadata"></audio>
+    <script src="js/bgm.js"></script>
+</body>
+</html>

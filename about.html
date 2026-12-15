@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="关于巴适小集：项目说明、技术点对照与设计灵感来源。">
+    <title>关于我们 · 巴适小集 | 前端课程设计</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="nav">
+                <a href="index.html" class="nav__logo">
+                    <span class="logo-mark">巴</span>
+                    <span class="logo-text">巴适小集</span>
+                </a>
+                <ul class="nav__menu">
+                    <li><a href="index.html" class="nav__link">首页</a></li>
+                    <li><a href="culture.html" class="nav__link">非遗文化</a></li>
+                    <li><a href="food.html" class="nav__link">川味食单</a></li>
+                    <li><a href="index.html#spots" class="nav__link">全部商品</a></li>
+                    <li><a href="about.html" class="nav__link" aria-current="page">关于我们</a></li>
+                </ul>
+                <div class="nav__actions">
+                    <div class="search-box">
+                        <label class="search-label" for="site-search">搜索商品</label>
+                        <input type="search" id="site-search" class="search__input" placeholder="搜索商品、美食..." autocomplete="off">
+                        <button type="button" class="search__btn" aria-label="搜索">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="nav__user" id="navUser"></div>
+                                        <button type="button" class="nav__bgm" id="bgmBtn" aria-label="播放背景音乐" aria-pressed="false" title="播放：《兰亭序》">
+                        <svg class="nav__bgm-icon nav__bgm-icon--play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M9 18V6l10-2v12"></path>
+                            <circle cx="6.5" cy="18" r="2.5"></circle>
+                            <circle cx="16.5" cy="16" r="2.5"></circle>
+                        </svg>
+                        <svg class="nav__bgm-icon nav__bgm-icon--pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                            <path d="M9.5 6v12"></path>
+                            <path d="M14.5 6v12"></path>
+                        </svg>
+                    </button>
+<a href="cart.html" class="nav__cart" id="cartBtn" aria-label="购物车">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M6 6h15l-1.5 9h-12z"></path>
+                            <path d="M6 6l-1.5-3H2"></path>
+                            <circle cx="9" cy="20" r="1.4"></circle>
+                            <circle cx="18" cy="20" r="1.4"></circle>
+                        </svg>
+                        <span class="nav__cart-badge" id="cartBadge">0</span>
+                    </a>
+                    <button type="button" class="nav__more" aria-label="更多">≡</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <section class="page-hero page-hero--about">
+            <div class="container page-hero__inner">
+                <nav class="crumb" aria-label="面包屑">
+                    <a href="index.html">首页</a>
+                    <span>/</span>
+                    <span>关于我们</span>
+                </nav>
+                <h1 class="page-hero__title">关于我们</h1>
+                <p class="page-hero__sub">
+                    以“弘扬中国传统文化”为题的新中式电商站，把非遗、川味与成都街巷装进一张可点击的页面。
+                </p>
+            </div>
+        </section>
+
+        <div class="page-body">
+            <div class="container">
+
+                <!-- 项目说明 -->
+                <section class="page-section" aria-label="项目说明">
+                    <div class="split">
+                        <div class="split__media">
+                            <img src="images/dufu.jpg" alt="杜甫草堂茅屋与竹林荷池" loading="lazy">
+                        </div>
+                        <div class="split__text">
+                            <span class="section-eyebrow">ABOUT THE SITE</span>
+                            <h2 class="page-section__title">为什么做这个站</h2>
+                            <p>
+                                “巴适小集”是一套纯手写的前端课程设计作品。名字取自成都话的“巴适”——舒服、够味、巴适得板；
+                                选题围绕中国传统文化与成都在地风物，用青绿、朱橙、宣纸米白三色，重建一种新中式而不古板的界面气质。
+                            </p>
+                            <p>
+                                全站不使用任何第三方框架，布局、配色、动效均由原生 CSS 完成。商品、游记、非遗与食单，
+                                分别落在首页与三个主题页；购物车、登录与注册用 localStorage 实现真实可用的账号与订单流程。
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 技术点对照 -->
+                <section class="page-section" aria-label="技术点对照">
+                    <div class="page-section__head">
+                        <span class="section-eyebrow">TECH OVERVIEW</span>
+                        <h2 class="page-section__title">技术点与页面位置对照</h2>
+                        <p class="page-section__desc">把课程要求的技术点逐条落到具体页面，便于验收时逐项核对。</p>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">考核项</th>
+                                    <th scope="col">本项目实现</th>
+                                    <th scope="col">所在页面</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>主题与页面结构</td>
+                                    <td>弘扬中国传统文化，首页 + 5 个子页面，导航互通无空链</td>
+                                    <td>index / culture / food / about / cart / login</td>
+                                </tr>
+                                <tr>
+                                    <td>CSS 样式与布局</td>
+                                    <td>原生 CSS：Flex + Grid 布局、盒模型、背景、边框、hover 过渡</td>
+                                    <td>css/style.css、pages.css、auth.css</td>
+                                </tr>
+                                <tr>
+                                    <td>表格</td>
+                                    <td>成都非遗一览、川菜味型一览、技术点对照三张数据表</td>
+                                    <td>culture.html、food.html、about.html</td>
+                                </tr>
+                                <tr>
+                                    <td>无序 / 有序列表</td>
+                                    <td>导航与页脚用无序列表；盖碗茶、担担面做法用有序列表</td>
+                                    <td>全站 / culture.html / food.html</td>
+                                </tr>
+                                <tr>
+                                    <td>表单控件</td>
+                                    <td>登录、注册双表单，含输入校验、密码强度与实时错误提示</td>
+                                    <td>login.html + js/auth.js</td>
+                                </tr>
+                                <tr>
+                                    <td>数据与交互</td>
+                                    <td>localStorage 购物车、数量增减、金额与运费实时汇总、结算弹窗与模拟支付</td>
+                                    <td>cart.html + js/cart.js</td>
+                                </tr>
+                                <tr>
+                                    <td>音频</td>
+                                    <td>程序合成的 24 秒环境音＋《兰亭序》背景音乐，导航栏按钮可暂停/继续</td>
+                                    <td>about.html（本页下方）</td>
+                                </tr>
+                                <tr>
+                                    <td>视频</td>
+                                    <td>本站 video/ 目录下的 MP4（H.264 + AAC），原生 video 控制条，点封面后懒加载，播放不跳转外站</td>
+                                    <td>culture.html + video/shuxiu.mp4</td>
+                                </tr>
+                                <tr>
+                                    <td>动画</td>
+                                    <td>8 组 @keyframes（轮播文案淡入上浮、卡片 hover 位移、印章呼吸环等）与 100+ 处 transition</td>
+                                    <td>css/style.css、pages.css、auth.css</td>
+                                </tr>
+                                <tr>
+                                    <td>目录规范</td>
+                                    <td>images / css / js / audio / video 五个子文件夹，主页 index.html</td>
+                                    <td>站点根目录</td>
+                                </tr>
+                                <tr>
+                                    <td>原创素材</td>
+                                    <td>全站配图与水墨背景均为项目专属生成，提示词收录于 ai.txt</td>
+                                    <td>images/、ai.txt</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- 作品演示：录屏文件放 video/demo.mp4，点击封面原位播放，不跳转外站 -->
+                <section class="page-section" aria-label="作品演示">
+                    <div class="page-section__head">
+                        <span class="section-eyebrow">SCREEN RECORDING</span>
+                        <h2 class="page-section__title">作品演示</h2>
+                        <p class="page-section__desc">
+                            三分钟走完一条主线：首页轮播与筛选 → 非遗页视频 → 川味食单 → 加入购物车并结算 → 登录注册。
+                        </p>
+                    </div>
+
+                    <div class="video-card">
+                        <div class="video-card__frame"
+                             data-src="video/demo.mp4"
+                             data-poster="images/demo-cover.jpg"
+                             data-label="播放《巴适小集》作品演示录屏"
+                             data-fallback="演示视频正在整理，稍后可在此处观看。">
+                            <button type="button" class="video-cover" aria-label="播放作品演示录屏">
+                                <img src="images/demo-cover.jpg" alt="巴适小集首页截图">
+                                <span class="video-cover__play" aria-hidden="true">▶</span>
+                                <span class="video-cover__meta">作品演示 · 五个页面一条主线　03:00</span>
+                            </button>
+                        </div>
+                        <p class="video-card__cap">
+                            录制：本人屏幕录制 + 讲解，成片压缩至 10MB 以内，直接嵌在本页播放，不跳转外部站点。
+                        </p>
+                    </div>
+                </section>
+
+                <!-- 设计灵感 -->
+                <section class="page-section" id="design" aria-label="设计灵感">
+                    <div class="page-section__head">
+                        <span class="section-eyebrow">DESIGN NOTES</span>
+                        <h2 class="page-section__title">设计灵感</h2>
+                        <p class="page-section__desc">
+                            这间店的想象起点很具体：成都老茶馆里的一杯盖碗茶，和蜀锦上的一段经纬。
+                        </p>
+                    </div>
+
+                    <ul class="spec-list">
+                        <li><b>✓</b>灵感母题：锦与茶——一梭一线织千年，一碗一盖见成都</li>
+                        <li><b>✓</b>色彩：青绿取自蜀江春水与青瓷，朱橙取自漆器与灯笼，米白是宣纸与亚麻桌布</li>
+                        <li><b>✓</b>字体与版式：宋体标题配黑体正文，字距放宽、留白留够，像册页而不是海报</li>
+                        <li><b>✓</b>图形语言：水墨山水铺底、朱红小印落款、细线框与虚线分隔，克制不喧哗</li>
+                        <li><b>✓</b>内容取材：蜀锦蜀绣、盖碗茶、川菜味型与市井小吃，依公开资料整理撰写</li>
+                        <li><b>✓</b>交互气质：轮播像翻页，卡片像陈列，登录与结算都收在一张宣纸卡片里</li>
+                    </ul>
+
+                    <div class="audio-card" style="margin-top:22px;">
+                        <div class="audio-card__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
+                                <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>
+                            </svg>
+                        </div>
+                        <div class="audio-card__text">
+                            <strong>站点环境音</strong>
+                            <span>水声与远钟，24 秒循环，作为留白的听觉注脚</span>
+                        </div>
+                        <audio controls preload="metadata" src="audio/ambient.wav">
+                            你的浏览器不支持音频播放，请<a href="audio/ambient.wav">下载收听</a>。
+                        </audio>
+                    </div>
+                </section>
+
+                <blockquote class="quote-block">
+                    <p>“做页面和做器物一样，多一道打磨，就多一分手感。”</p>
+                    <cite>—— 项目手记</cite>
+                </blockquote>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer__inner">
+            <div class="footer__cols">
+                <div class="footer__col">
+                    <h3 class="footer__col-title">联系地址</h3>
+                    <div class="footer__contact">
+                        <strong>巴适小集</strong>
+                        四川省成都市锦江区春熙路<br>
+                        联系电话：028-8888 8888<br>
+                        服务邮箱：service@guofeng.cn
+                    </div>
+                </div>
+                <div class="footer__col">
+                    <h3 class="footer__col-title">站点导航</h3>
+                    <ul class="footer__links">
+                        <li><a href="index.html">首页</a></li>
+                        <li><a href="culture.html">非遗文化</a></li>
+                        <li><a href="food.html">川味食单</a></li>
+                        <li><a href="about.html">关于我们</a></li>
+                    </ul>
+                </div>
+                <div class="footer__col">
+                    <h3 class="footer__col-title">设计灵感</h3>
+                    <div class="footer__contact">
+                        锦与茶：从成都的织物与茶汤里取色<br>
+                        水墨铺底，宣纸留白，朱印落款<br>
+                        <a href="about.html#design">了解设计灵感</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p class="footer__author">设计与制作：邱荣杰　|　学号 243817311721　|　前端课程设计作品</p>
+                <p class="footer__copyright">© 2026 巴适小集 · 新中式现代电商 | 前端课程设计作品 · 保留所有权利</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="js/nav.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/pages.js"></script>
+    <script src="js/video.js"></script>
+    <audio id="bgm" src="audio/lantingxu.flac" loop preload="metadata"></audio>
+    <script src="js/bgm.js"></script>
+</body>
+</html>

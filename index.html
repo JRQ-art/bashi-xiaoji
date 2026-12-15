@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="巴适小集 · 新中式现代电商，臻选成都景点门票与地道川味美食。">
+    <title>巴适小集 · 新中式现代商城首页</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- 两侧固定悬浮广告 -->
+    <div class="float-ad float-ad--left" aria-label="左侧悬浮广告">
+        新中式<br>限时优惠
+    </div>
+    <div class="float-ad float-ad--right" aria-label="右侧悬浮广告">
+        青绿生活<br>臻选好物
+    </div>
+
+    <!-- 顶部导航栏（固定定位 + 毛玻璃） -->
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="nav">
+                <!-- 左侧 Logo -->
+                <a href="index.html" class="nav__logo">
+                    <span class="logo-mark">巴</span>
+                    <span class="logo-text">巴适小集</span>
+                </a>
+
+                <!-- 中间横向导航菜单：五项全部指向真实页面，无空链接 -->
+                <ul class="nav__menu">
+                    <li><a href="index.html" class="nav__link" aria-current="page">首页</a></li>
+                    <li><a href="culture.html" class="nav__link">非遗文化</a></li>
+                    <li><a href="food.html" class="nav__link">川味食单</a></li>
+                    <li><a href="#spots" class="nav__link">全部商品</a></li>
+                    <li><a href="about.html" class="nav__link">关于我们</a></li>
+                </ul>
+
+                <!-- 右侧操作区：搜索框 + 购物车 + 更多 -->
+                <div class="nav__actions">
+                    <div class="search-box">
+                        <label class="search-label" for="site-search">搜索商品</label>
+                        <input type="search" id="site-search" class="search__input" placeholder="搜索商品、美食..." autocomplete="off">
+                        <button type="button" class="search__btn" aria-label="搜索">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- 用户区：未登录显示登录入口，已登录时由 auth.js 渲染头像与下拉菜单 -->
+                    <div class="nav__user" id="navUser"></div>
+
+                    <!-- 购物车（角标数量由 script.js 维护） -->
+                                        <button type="button" class="nav__bgm" id="bgmBtn" aria-label="播放背景音乐" aria-pressed="false" title="播放：《兰亭序》">
+                        <svg class="nav__bgm-icon nav__bgm-icon--play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M9 18V6l10-2v12"></path>
+                            <circle cx="6.5" cy="18" r="2.5"></circle>
+                            <circle cx="16.5" cy="16" r="2.5"></circle>
+                        </svg>
+                        <svg class="nav__bgm-icon nav__bgm-icon--pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                            <path d="M9.5 6v12"></path>
+                            <path d="M14.5 6v12"></path>
+                        </svg>
+                    </button>
+<a href="cart.html" class="nav__cart" id="cartBtn" aria-label="购物车">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M6 6h15l-1.5 9h-12z"></path>
+                            <path d="M6 6l-1.5-3H2"></path>
+                            <circle cx="9" cy="20" r="1.4"></circle>
+                            <circle cx="18" cy="20" r="1.4"></circle>
+                        </svg>
+                        <span class="nav__cart-badge" id="cartBadge">0</span>
+                    </a>
+
+                    <button type="button" class="nav__more" aria-label="更多">≡</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 吸顶分类栏（粘性定位 + Flex） -->
+    <nav class="category-bar" id="categoryBar" aria-label="商品分类">
+        <div class="container">
+            <button type="button" class="category-link category-link--active" data-filter="all">全部</button>
+            <button type="button" class="category-link" data-filter="new">新品上市</button>
+            <button type="button" class="category-link" data-filter="hot">热销推荐</button>
+            <button type="button" class="category-link" data-filter="goods">蜀地好物</button>
+            <button type="button" class="category-link" data-filter="life">生活美学</button>
+        </div>
+    </nav>
+
+    <!-- Banner 轮播区 -->
+    <section class="banner" aria-label="商城首页轮播">
+        <!-- 知识点：背景图写在 CSS 里（相对 style.css 的路径），
+             避免内联 CSS 变量中的相对 URL 被按样式表目录解析导致 404 -->
+        <div class="banner__slides">
+            <div class="banner__slide banner__slide--1 banner__slide--active"
+                 data-title="巴适小集"
+                 data-subtitle="弘扬中国传统文化 · 蜀地非遗与川味风物 · 体验不一样的东方生活"></div>
+            <div class="banner__slide banner__slide--2"
+                 data-title="茶烟轻扬"
+                 data-subtitle="一席茶事，半日清欢 · 新中式茶器与东方美学"></div>
+            <div class="banner__slide banner__slide--3"
+                 data-title="青绿生活"
+                 data-subtitle="竹影苔痕入画 · 把庭院里的清雅带回日常"></div>
+            <div class="banner__slide banner__slide--4"
+                 data-title="臻选好物"
+                 data-subtitle="陶、漆、丝、瓷 · 手作器物里的东方温度"></div>
+        </div>
+
+        <div class="banner__content">
+            <h1 class="banner__title" id="bannerTitle">巴适小集</h1>
+            <p class="banner__subtitle" id="bannerSubtitle">弘扬中国传统文化 · 蜀地非遗与川味风物 · 体验不一样的东方生活</p>
+            <div class="banner__actions">
+                <a href="#spots" class="btn btn--primary">探索商品</a>
+                <a href="#foods" class="btn btn--outline">品味美食</a>
+            </div>
+        </div>
+
+        <button class="banner__btn banner__btn--prev" aria-label="上一张">‹</button>
+        <button class="banner__btn banner__btn--next" aria-label="下一张">›</button>
+
+        <div class="banner__dots" aria-label="轮播指示器">
+            <button class="dot dot--active" aria-label="第1张幻灯片"></button>
+            <button class="dot" aria-label="第2张幻灯片"></button>
+            <button class="dot" aria-label="第3张幻灯片"></button>
+            <button class="dot" aria-label="第4张幻灯片"></button>
+        </div>
+    </section>
+
+    <!-- 主内容区 -->
+    <main>
+
+        <!-- 商品推荐 -->
+        <section class="spots" id="spots" aria-label="商品推荐">
+            <div class="container">
+                <div class="section__header">
+                    <h2 class="section-title">商品推荐</h2>
+                    <a href="culture.html" class="section__more">非遗好物 ></a>
+                </div>
+                <div class="product-grid" id="spotsGrid">
+                    <!-- 商品卡片由 script.js 渲染 -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 美食推荐 -->
+        <section class="foods" id="foods" aria-label="美食推荐">
+            <div class="container">
+                <div class="section__header">
+                    <h2 class="section-title">美食推荐</h2>
+                    <a href="food.html" class="section__more">川味食单 ></a>
+                </div>
+                <div class="product-grid" id="foodsGrid">
+                    <!-- 美食卡片由 script.js 渲染 -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 城市寄语 -->
+        <section class="city-words" aria-label="城市寄语">
+            <div class="container">
+                <div class="city-words__card">
+                    <p class="city-words__text">“生活本应如茶，简淡如禅。”</p>
+                    <p class="city-words__author">—— 新中式生活</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 页脚（Flex 三栏布局） -->
+    <footer class="footer">
+        <div class="container footer__inner">
+            <div class="footer__cols">
+                <div class="footer__col">
+                    <h3 class="footer__col-title">联系地址</h3>
+                    <div class="footer__contact">
+                        <strong>巴适小集</strong>
+                        四川省成都市锦江区春熙路<br>
+                        联系电话：028-8888 8888<br>
+                        服务邮箱：service@guofeng.cn
+                    </div>
+                </div>
+                <div class="footer__col">
+                    <h3 class="footer__col-title">站点导航</h3>
+                    <ul class="footer__links">
+                        <li><a href="index.html">首页</a></li>
+                        <li><a href="culture.html">非遗文化</a></li>
+                        <li><a href="food.html">川味食单</a></li>
+                        <li><a href="about.html">关于我们</a></li>
+                    </ul>
+                </div>
+                <div class="footer__col">
+                    <h3 class="footer__col-title">官方公众号</h3>
+                    <div class="footer__qrcode">
+                        <!-- 装饰性二维码图案，由 script.js 生成（示意用，不可扫描） -->
+                        <div class="footer__qrcode-img" id="qrcodeBox" aria-label="公众号二维码示意">
+                            <span class="qr-logo">巴</span>
+                        </div>
+                        <p class="footer__qrcode-note">巴适小集</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p class="footer__team">
+                    设计灵感：锦与茶 · 器物 · 留白　|　
+                    <a href="about.html#design">了解设计灵感</a>
+                </p>
+                <p class="footer__author">设计与制作：邱荣杰　|　学号 243817311721　|　前端课程设计作品</p>
+                <p class="footer__copyright">© 2026 巴适小集 · 新中式现代电商 | 前端课程设计作品 · 保留所有权利</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 返回顶部 -->
+    <button type="button" class="back-to-top" id="backToTop" aria-label="返回顶部">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="19" x2="12" y2="6"></line>
+            <polyline points="6 12 12 6 18 12"></polyline>
+        </svg>
+    </button>
+
+    <!-- 全局轻提示 -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="js/nav.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/script.js"></script>
+    <audio id="bgm" src="audio/lantingxu.flac" loop preload="metadata"></audio>
+    <script src="js/bgm.js"></script>
+</body>
+</html>

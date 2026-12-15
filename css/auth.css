@@ -1,0 +1,839 @@
+/* ============================================================
+   巴适小集 · 水墨登录 / 注册页
+   整页以一幅水墨长卷为底，题记在左、表单如题跋落在留白处
+   依赖 css/style.css 中的 CSS 变量与 .btn 基础组件
+   ============================================================ */
+
+/* 页面不再为固定导航预留内边距 */
+body.ink-page {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background-color: #F7F5EE;
+    background-image: url('../images/ink-login.jpg');
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    font-family: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
+}
+
+/* hidden 必须真正不显示：表单是 flex，会覆盖浏览器默认的 [hidden] */
+.ink-page [hidden] {
+    display: none !important;
+}
+
+/* ---------------- 顶部题头 ---------------- */
+.ink-head {
+    display: flex; /* Flex布局：品牌居左、返回居右 */
+    align-items: center;
+    justify-content: space-between;
+    padding: 26px 46px 6px;
+}
+
+.ink-logo {
+    display: flex; /* Flex布局：印章式图标与文字横向排列 */
+    align-items: center;
+    gap: 9px;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #1C2422;
+}
+.ink-logo .logo-mark {
+    width: 30px;
+    height: 30px;
+    display: flex; /* Flex布局：单字居中 */
+    align-items: center;
+    justify-content: center;
+    background-color: #1F6F5E;
+    color: #F7F5EE;
+    border-radius: 4px;
+    font-size: 15px;
+    letter-spacing: 0;
+}
+
+.ink-back {
+    display: flex; /* Flex布局：箭头与文字横向排列 */
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border: 1px solid rgba(28, 36, 34, 0.16);
+    border-radius: 20px;
+    font-size: 12.5px;
+    color: rgba(28, 36, 34, 0.66);
+    background-color: rgba(252, 250, 244, 0.46); /* 半透明宣纸底，不遮挡水墨 */
+    transition: all 0.3s ease;
+}
+.ink-back svg {
+    width: 13px;
+    height: 13px;
+}
+.ink-back:hover {
+    color: #1F6F5E;
+    border-color: rgba(31, 111, 94, 0.45);
+    background-color: rgba(252, 250, 244, 0.82);
+}
+
+/* ---------------- 主体两栏 ---------------- */
+.ink-main {
+    display: flex; /* Flex布局：左题记、右表单，间距拉开 */
+    align-items: flex-start;
+    justify-content: center;
+    gap: 78px;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 34px 48px 40px;
+    min-height: calc(100vh - 120px);
+}
+
+/* ---------------- 左侧题记 ---------------- */
+.ink-copy {
+    position: relative;
+    flex: 0 1 430px;
+    margin: auto 0; /* 知识点：auto 外边距实现垂直居中，内容超高时自动归零，不会把顶部顶出可视区 */
+    padding: 40px 34px 40px 26px;
+}
+/* 雾状宣纸底：独立一层、尺寸大于文字块，椭圆渐变的 100% 落在层边缘，
+   所以四边和四角都能干净地淡出，不会出现矩形色块 */
+.ink-copy::before {
+    content: "";
+    position: absolute;
+    inset: -66px -76px;
+    z-index: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse 50% 50% at 50% 50%,
+        rgba(250, 248, 242, 0.93) 0%,
+        rgba(250, 248, 242, 0.78) 40%,
+        rgba(250, 248, 242, 0.38) 70%,
+        rgba(250, 248, 242, 0) 100%);
+}
+.ink-copy > * {
+    position: relative;
+    z-index: 1; /* 文字压在柔光之上 */
+}
+
+/* 朱红印章 */
+.ink-seal {
+    display: inline-block;
+    margin-bottom: 20px;
+    padding: 5px 9px;
+    border: 2px solid #A63A2B;
+    border-radius: 2px;
+    color: #A63A2B;
+    font-family: "Songti SC", "STSong", "SimSun", serif;
+    font-size: 13px;
+    letter-spacing: 5px;
+    text-indent: 5px;
+    transform: rotate(-2.5deg); /* 手写落款般的轻微倾斜 */
+    opacity: 0.9;
+}
+
+.ink-copy__title {
+    font-family: "Songti SC", "STSong", "Noto Serif SC", "SimSun", serif;
+    font-size: 48px;
+    line-height: 1.46;
+    letter-spacing: 11px;
+    font-weight: 600;
+    color: #18211F;
+    margin: 0 0 18px;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7); /* 淡白描边，让字从纸纹里浮出来 */
+}
+
+.ink-copy__sub {
+    font-size: 13px;
+    letter-spacing: 2.5px;
+    color: rgba(28, 36, 34, 0.62);
+    margin: 0 0 40px;
+}
+
+.ink-copy__list {
+    display: flex; /* Flex布局：三条卖点纵向排列 */
+    flex-direction: column;
+    gap: 13px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.ink-copy__list li {
+    display: flex; /* Flex布局：序号与文案横向居中 */
+    align-items: center;
+    gap: 11px;
+    font-size: 12.5px;
+    letter-spacing: 1px;
+    color: rgba(28, 36, 34, 0.7);
+}
+.ink-copy__no {
+    flex: 0 0 auto;
+    width: 24px;
+    height: 24px;
+    display: flex; /* Flex布局：序号水平垂直居中 */
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(28, 36, 34, 0.24);
+    border-radius: 50%;
+    font-family: "Songti SC", "STSong", serif;
+    font-size: 11px;
+    color: rgba(28, 36, 34, 0.72);
+    background-color: rgba(252, 250, 244, 0.4);
+}
+
+/* ---------------- 右侧表单（题跋纸片） ---------------- */
+.ink-panel {
+    flex: 0 0 434px;
+    margin: auto 0;
+    padding: 34px 34px 26px;
+    border: 1px solid rgba(28, 36, 34, 0.12);
+    border-left: 3px solid rgba(31, 111, 94, 0.34); /* 书页装帧般的左侧竖线 */
+    border-radius: 4px;
+    background-color: rgba(252, 250, 244, 0.74); /* 半透明宣纸，透出背后的水墨 */
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+    box-shadow: 0 18px 50px rgba(31, 45, 40, 0.1);
+}
+
+.auth__head {
+    margin-bottom: 20px;
+}
+.auth__title {
+    font-family: "Songti SC", "STSong", "Noto Serif SC", serif;
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #18211F;
+    margin: 0 0 8px;
+}
+.auth__subtitle {
+    font-size: 12.5px;
+    letter-spacing: 0.4px;
+    color: rgba(28, 36, 34, 0.56);
+    margin: 0;
+}
+
+/* ---------------- 页签 ---------------- */
+.auth__tabs {
+    position: relative;
+    display: flex; /* Flex布局：两个页签横向排列 */
+    gap: 28px;
+    padding-bottom: 11px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid rgba(28, 36, 34, 0.14);
+}
+.auth-tab {
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: rgba(28, 36, 34, 0.45);
+    padding: 2px;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+.auth-tab:hover,
+.auth-tab.is-active {
+    color: #1F6F5E;
+}
+/* 知识点：下划线用独立元素做滑块，切换时平滑过渡到目标位置 */
+.auth-tabs__ink {
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 0;
+    height: 2px;
+    border-radius: 2px;
+    background-color: #1F6F5E;
+    transition: left 0.32s cubic-bezier(0.25, 0.8, 0.25, 1), width 0.32s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* ---------------- 提示条 ---------------- */
+.auth__alert {
+    display: none;
+    margin-bottom: 13px;
+    padding: 9px 12px;
+    border-radius: 3px;
+    font-size: 12.5px;
+    line-height: 1.55;
+    border: 1px solid transparent;
+}
+.auth__alert--show {
+    display: flex; /* Flex布局：图标与文字横向排列 */
+    align-items: flex-start;
+}
+.auth__alert--error {
+    background-color: rgba(196, 74, 48, 0.09);
+    color: #A63A2B;
+    border-color: rgba(166, 58, 43, 0.22);
+}
+.auth__alert--success {
+    background-color: rgba(31, 111, 94, 0.09);
+    color: #1F6F5E;
+    border-color: rgba(31, 111, 94, 0.22);
+}
+
+/* ---------------- 表单字段 ---------------- */
+.auth-form {
+    display: flex; /* Flex布局：字段纵向排列 */
+    flex-direction: column;
+    gap: 11px;
+}
+
+.field {
+    display: flex; /* Flex布局：标签、输入框、错误提示纵向排列 */
+    flex-direction: column;
+    gap: 5px;
+}
+.field__label {
+    font-size: 12px;
+    letter-spacing: 0.8px;
+    color: rgba(28, 36, 34, 0.6);
+}
+.field__control {
+    position: relative;
+    display: flex; /* Flex布局：图标、输入框、眼睛按钮横向排列 */
+    align-items: center;
+    height: 46px;
+    padding: 0 13px;
+    border: 1px solid rgba(28, 36, 34, 0.16);
+    border-radius: 3px;
+    background-color: rgba(255, 255, 255, 0.66);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+}
+.field__control:hover {
+    border-color: rgba(31, 111, 94, 0.4);
+}
+/* 知识点：:focus-within 让容器响应内部输入框的聚焦状态 */
+.field__control:focus-within {
+    border-color: #1F6F5E;
+    background-color: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 0 0 3px rgba(31, 111, 94, 0.12);
+}
+.field__icon {
+    width: 16px;
+    height: 16px;
+    flex: 0 0 auto;
+    margin-right: 9px;
+    color: rgba(28, 36, 34, 0.36);
+    transition: color 0.3s ease;
+}
+.field__control:focus-within .field__icon {
+    color: #1F6F5E;
+}
+.field__control input {
+    flex: 1; /* Flex：输入框占满剩余宽度 */
+    min-width: 0;
+    height: 100%;
+    border: 0;
+    outline: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 13.5px;
+    color: #18211F;
+}
+.field__control input::placeholder {
+    color: rgba(28, 36, 34, 0.32);
+    font-size: 12.5px;
+}
+/* 自动填充时保持浅色底，避免浏览器把输入框涂成黄色 */
+.field__control input:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 100px #FBF9F2 inset;
+    -webkit-text-fill-color: #18211F;
+}
+
+.field__eye {
+    flex: 0 0 auto;
+    width: 26px;
+    height: 26px;
+    margin-left: 5px;
+    border: 0;
+    background: transparent;
+    border-radius: 50%;
+    color: rgba(28, 36, 34, 0.36);
+    display: flex; /* Flex布局：图标居中 */
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.field__eye svg {
+    width: 16px;
+    height: 16px;
+}
+.field__eye .eye-slash {
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+.field__eye:hover {
+    color: #1F6F5E;
+    background-color: rgba(31, 111, 94, 0.08);
+}
+.field__eye.is-visible {
+    color: #1F6F5E;
+}
+.field__eye.is-visible .eye-slash {
+    opacity: 1;
+}
+
+.field__error {
+    font-size: 11.5px;
+    line-height: 1.4;
+    color: #A63A2B;
+}
+.field__error:empty {
+    display: none;
+}
+.field--error .field__control {
+    border-color: #C0553C;
+    background-color: rgba(255, 250, 246, 0.9);
+}
+.field--error .field__control:focus-within {
+    box-shadow: 0 0 0 3px rgba(192, 85, 60, 0.14);
+}
+.field--error .field__icon {
+    color: #C0553C;
+}
+
+/* ---------------- 密码强度 ---------------- */
+.auth-strength {
+    display: flex; /* Flex布局：三段色条与文字横向排列 */
+    align-items: center;
+    gap: 5px;
+}
+.auth-strength span {
+    flex: 0 0 24px;
+    height: 3px;
+    border-radius: 2px;
+    background-color: rgba(28, 36, 34, 0.14);
+    transition: background-color 0.3s ease;
+}
+.auth-strength em {
+    margin-left: 4px;
+    font-size: 11px;
+    font-style: normal;
+    color: rgba(28, 36, 34, 0.5);
+}
+.auth-strength[data-score="1"] span:nth-child(1) {
+    background-color: #C08A3E;
+}
+.auth-strength[data-score="2"] span:nth-child(-n+2) {
+    background-color: #4E8E7C;
+}
+.auth-strength[data-score="3"] span {
+    background-color: #1F6F5E;
+}
+
+/* ---------------- 自绘复选框 ---------------- */
+.auth-check {
+    display: flex; /* Flex布局：方框与文字横向排列 */
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: rgba(28, 36, 34, 0.6);
+    cursor: pointer;
+    user-select: none;
+}
+.auth-check input {
+    position: absolute;
+    width: 0;
+    height: 0;
+    opacity: 0;
+}
+.auth-check__box {
+    position: relative;
+    flex: 0 0 auto;
+    width: 15px;
+    height: 15px;
+    border: 1px solid rgba(28, 36, 34, 0.28);
+    border-radius: 2px;
+    background-color: rgba(255, 255, 255, 0.8);
+    transition: all 0.3s ease;
+}
+/* 知识点：用 ::after 画对勾，勾选时旋转显示，不引入图片 */
+.auth-check__box::after {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 0;
+    width: 5px;
+    height: 9px;
+    border: 2px solid transparent;
+    border-right-color: #F7F5EE;
+    border-bottom-color: #F7F5EE;
+    transform: rotate(40deg) scale(0.6);
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+.auth-check input:checked + .auth-check__box {
+    background-color: #1F6F5E;
+    border-color: #1F6F5E;
+}
+.auth-check input:checked + .auth-check__box::after {
+    opacity: 1;
+    transform: rotate(40deg) scale(1);
+}
+.auth-check input:focus-visible + .auth-check__box {
+    box-shadow: 0 0 0 3px rgba(31, 111, 94, 0.15);
+}
+.auth-check--agree {
+    align-items: flex-start;
+    line-height: 1.55;
+    margin-top: 2px;
+}
+.auth-check--agree .auth-check__box {
+    margin-top: 2px;
+}
+
+/* ---------------- 辅助行 ---------------- */
+.auth__row {
+    display: flex; /* Flex布局：记住我左、忘记密码右 */
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 1px 0 3px;
+}
+.auth__link {
+    font-size: 12px;
+    color: #1F6F5E;
+}
+.auth__link:hover {
+    text-decoration: underline;
+}
+/* 忘记密码用按钮承载，去掉原生按钮外观，视觉与链接一致 */
+.auth__link--btn {
+    padding: 0;
+    font-family: inherit;
+    font-size: 12px;
+    line-height: inherit;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+}
+.auth__link--btn:focus {
+    outline: none;
+}
+.auth__link--btn:focus-visible {
+    outline: 2px solid rgba(31, 111, 94, 0.38);
+    outline-offset: 3px;
+    border-radius: 2px;
+}
+
+/* ---------------- 找回密码弹层 ---------------- */
+.auth-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: flex; /* Flex布局：弹层在视口内居中 */
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+.auth-modal[hidden] {
+    display: none;
+}
+.auth-modal__mask {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(24, 33, 31, 0.42);
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
+    animation: authFade 0.24s ease both;
+}
+.auth-modal__box {
+    position: relative;
+    width: 100%;
+    max-width: 418px;
+    max-height: calc(100vh - 48px); /* 小屏时可滚动，按钮不会掉出视口 */
+    overflow-y: auto;
+    padding: 30px 30px 24px;
+    border: 1px solid rgba(28, 36, 34, 0.14);
+    border-left: 3px solid rgba(31, 111, 94, 0.34);
+    border-radius: 4px;
+    background-color: #FCFAF4;
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.7), rgba(247, 245, 238, 0.5));
+    box-shadow: 0 26px 70px rgba(15, 25, 22, 0.26);
+    animation: authRise 0.28s cubic-bezier(0.22, 0.9, 0.3, 1) both;
+}
+.auth-modal__close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 30px;
+    height: 30px;
+    display: flex; /* Flex布局：让叉号居中 */
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    color: rgba(28, 36, 34, 0.45);
+    background: transparent;
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+.auth-modal__close svg {
+    width: 15px;
+    height: 15px;
+}
+.auth-modal__close:hover {
+    color: #1F6F5E;
+    background-color: rgba(31, 111, 94, 0.08);
+}
+.auth-modal__title {
+    margin: 0 0 6px;
+    font-family: "Songti SC", "STSong", "Noto Serif SC", serif;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    color: #18211F;
+}
+.auth-modal__sub {
+    margin: 0 0 20px;
+    font-size: 12.5px;
+    letter-spacing: 0.4px;
+    color: rgba(28, 36, 34, 0.56);
+}
+.auth-modal__code {
+    display: flex; /* Flex布局：验证码输入与发送按钮并排 */
+    align-items: flex-start;
+    gap: 10px;
+}
+.auth-modal__code .field {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+.auth-modal__send {
+    flex: 0 0 auto;
+    height: 46px;
+    margin-top: 23px; /* 与输入框顶部对齐（标签行高 + 间距） */
+    padding: 0 14px;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: #1F6F5E;
+    background-color: transparent;
+    border: 1px solid rgba(31, 111, 94, 0.42);
+    border-radius: 3px;
+    cursor: pointer;
+    transition: background-color 0.24s ease, color 0.24s ease, border-color 0.24s ease;
+    white-space: nowrap;
+}
+.auth-modal__send:hover:not(:disabled) {
+    background-color: rgba(31, 111, 94, 0.08);
+}
+.auth-modal__send:disabled {
+    color: rgba(28, 36, 34, 0.38);
+    border-color: rgba(28, 36, 34, 0.18);
+    cursor: not-allowed;
+}
+.auth-modal__back {
+    margin: 14px 0 0;
+    text-align: center;
+    font-size: 12.5px;
+    color: rgba(28, 36, 34, 0.56);
+}
+
+@keyframes authFade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+@keyframes authRise {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .auth-modal__mask,
+    .auth-modal__box {
+        animation: none;
+    }
+}
+
+/* ---------------- 提交按钮 ---------------- */
+.auth__submit {
+    width: 100%;
+    height: 48px;
+    line-height: 48px;
+    margin-top: 5px;
+    padding: 0;
+    border-radius: 3px;
+    font-size: 15px;
+    letter-spacing: 5px;
+    text-indent: 5px; /* 抵消字距在末字后产生的空隙，让文字视觉居中 */
+}
+.auth__submit:disabled {
+    opacity: 0.72;
+    cursor: not-allowed;
+    transform: none !important;
+}
+.auth__submit.is-loading {
+    cursor: progress;
+}
+
+.auth__switch {
+    margin: 3px 0 0;
+    text-align: center;
+    font-size: 12.5px;
+    color: rgba(28, 36, 34, 0.56);
+}
+.auth__switch-btn {
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #1F6F5E;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+}
+.auth__switch-btn:hover {
+    text-decoration: underline;
+}
+
+.auth__legal {
+    margin-top: 18px;
+    padding-top: 13px;
+    border-top: 1px dashed rgba(28, 36, 34, 0.16);
+    font-size: 11px;
+    line-height: 1.7;
+    color: rgba(28, 36, 34, 0.44);
+    text-align: center;
+}
+
+/* ---------------- 错误抖动 ---------------- */
+@keyframes authShake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-7px); }
+    40% { transform: translateX(6px); }
+    60% { transform: translateX(-4px); }
+    80% { transform: translateX(3px); }
+}
+.auth-form--shake {
+    animation: authShake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+/* ---------------- 页脚 ---------------- */
+.ink-foot {
+    padding: 22px 40px 26px;
+    text-align: center;
+    /* 底部渐隐宣纸，避免版权文字压在石阶上看不清 */
+    background: linear-gradient(180deg,
+        rgba(247, 245, 238, 0) 0%,
+        rgba(247, 245, 238, 0.62) 30%,
+        rgba(247, 245, 238, 0.86) 100%);
+}
+.ink-foot__line {
+    margin: 0;
+    font-size: 11.5px;
+    letter-spacing: 0.6px;
+    line-height: 1.8;
+    color: rgba(28, 36, 34, 0.52);
+}
+
+/* ---------------- 响应式 ---------------- */
+@media (max-width: 1100px) {
+    .ink-main {
+        gap: 48px;
+        padding: 26px 34px 34px;
+    }
+    .ink-copy {
+        flex: 0 1 340px;
+    }
+    .ink-copy__title {
+        font-size: 38px;
+        letter-spacing: 8px;
+    }
+    .ink-panel {
+        flex: 0 0 400px;
+        padding: 28px 26px 22px;
+    }
+}
+
+@media (max-width: 880px) {
+    /* 窄屏：换竖版水墨，题记收成一行，表单铺满并加深宣纸底保证可读 */
+    body.ink-page {
+        background-image: url('../images/ink-login-mobile.jpg');
+        background-position: center top;
+        background-attachment: scroll;
+    }
+    .ink-head {
+        padding: 18px 20px 4px;
+    }
+    .ink-main {
+        flex-direction: column;
+        gap: 22px;
+        min-height: auto;
+        padding: 16px 18px 28px;
+    }
+    .ink-copy {
+        flex: 0 0 auto;
+        width: 100%;
+        margin: 0;
+        text-align: center;
+    }
+    .ink-seal {
+        margin-bottom: 12px;
+    }
+    .ink-copy__title {
+        font-size: 27px;
+        letter-spacing: 5px;
+        line-height: 1.4;
+        margin-bottom: 10px;
+    }
+    .ink-copy__sub {
+        margin-bottom: 0;
+        font-size: 12px;
+        letter-spacing: 1.5px;
+    }
+    .ink-copy__list {
+        display: none; /* 小屏让出空间给表单 */
+    }
+    .ink-panel {
+        flex: 1 1 auto;
+        width: 100%;
+        margin: 0;
+        background-color: rgba(252, 250, 244, 0.93);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+    }
+    .ink-foot {
+        padding: 10px 20px 22px;
+    }
+}
+
+@media (max-width: 560px) {
+    .ink-head {
+        padding: 14px 16px 2px;
+    }
+    .ink-logo {
+        font-size: 16px;
+    }
+    .ink-logo .logo-mark {
+        width: 26px;
+        height: 26px;
+        font-size: 13px;
+    }
+    .ink-main {
+        padding: 12px 12px 22px;
+        gap: 16px;
+    }
+    .ink-copy__title {
+        font-size: 22px;
+        letter-spacing: 4px;
+    }
+    .ink-panel {
+        padding: 22px 18px 20px;
+        border-left-width: 2px;
+    }
+    .auth__title {
+        font-size: 21px;
+        letter-spacing: 2px;
+    }
+    .auth__submit {
+        height: 46px;
+        line-height: 46px;
+        font-size: 14px;
+    }
+    .ink-foot__line {
+        font-size: 10.5px;
+    }
+}

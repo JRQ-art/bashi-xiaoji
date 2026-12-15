@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="巴适小集 · 川味食单：川菜二十四味型一览、代表菜与一碗担担面的做法。">
+    <title>川味食单 · 一菜一格 | 巴适小集</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="nav">
+                <a href="index.html" class="nav__logo">
+                    <span class="logo-mark">巴</span>
+                    <span class="logo-text">巴适小集</span>
+                </a>
+                <ul class="nav__menu">
+                    <li><a href="index.html" class="nav__link">首页</a></li>
+                    <li><a href="culture.html" class="nav__link">非遗文化</a></li>
+                    <li><a href="food.html" class="nav__link" aria-current="page">川味食单</a></li>
+                    <li><a href="index.html#spots" class="nav__link">全部商品</a></li>
+                    <li><a href="about.html" class="nav__link">关于我们</a></li>
+                </ul>
+                <div class="nav__actions">
+                    <div class="search-box">
+                        <label class="search-label" for="site-search">搜索商品</label>
+                        <input type="search" id="site-search" class="search__input" placeholder="搜索商品、美食..." autocomplete="off">
+                        <button type="button" class="search__btn" aria-label="搜索">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="nav__user" id="navUser"></div>
+                                        <button type="button" class="nav__bgm" id="bgmBtn" aria-label="播放背景音乐" aria-pressed="false" title="播放：《兰亭序》">
+                        <svg class="nav__bgm-icon nav__bgm-icon--play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M9 18V6l10-2v12"></path>
+                            <circle cx="6.5" cy="18" r="2.5"></circle>
+                            <circle cx="16.5" cy="16" r="2.5"></circle>
+                        </svg>
+                        <svg class="nav__bgm-icon nav__bgm-icon--pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                            <path d="M9.5 6v12"></path>
+                            <path d="M14.5 6v12"></path>
+                        </svg>
+                    </button>
+<a href="cart.html" class="nav__cart" id="cartBtn" aria-label="购物车">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M6 6h15l-1.5 9h-12z"></path>
+                            <path d="M6 6l-1.5-3H2"></path>
+                            <circle cx="9" cy="20" r="1.4"></circle>
+                            <circle cx="18" cy="20" r="1.4"></circle>
+                        </svg>
+                        <span class="nav__cart-badge" id="cartBadge">0</span>
+                    </a>
+                    <button type="button" class="nav__more" aria-label="更多">≡</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <section class="page-hero page-hero--food">
+            <div class="container page-hero__inner">
+                <nav class="crumb" aria-label="面包屑">
+                    <a href="index.html">首页</a>
+                    <span>/</span>
+                    <span>川味食单</span>
+                </nav>
+                <h1 class="page-hero__title">川味食单</h1>
+                <p class="page-hero__sub">
+                    食在中国，味在四川。川菜不止一个“辣”字，二十四味型各有章法，一菜一格、百菜百味。
+                </p>
+            </div>
+        </section>
+
+        <div class="page-body">
+            <div class="container">
+
+                <!-- 味型总说 -->
+                <section class="page-section" aria-label="味型总说">
+                    <div class="split split--reverse">
+                        <div class="split__media">
+                            <img src="images/huoguo.jpg" alt="九宫格铜锅红油火锅" loading="lazy">
+                        </div>
+                        <div class="split__text">
+                            <span class="section-eyebrow">CHAPTER 01</span>
+                            <h2 class="page-section__title">一菜一格，百菜百味</h2>
+                            <p>
+                                川菜的底子是“尚滋味、好辛香”，但不等于只用辣椒。麻、辣、甜、咸、酸、鲜、香，
+                                通过复合与层次组合出二十四种标准味型，麻辣只是其中最直白的一种。
+                            </p>
+                            <p>
+                                同一口锅里，红油抄手的辣是“香辣”，夫妻肺片的辣是“红油香”，
+                                而开水白菜的清，才是川菜真正的功夫所在。
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 味型表 -->
+                <section class="page-section" aria-label="川菜味型一览">
+                    <div class="page-section__head">
+                        <span class="section-eyebrow">CHAPTER 02</span>
+                        <h2 class="page-section__title">川菜味型一览</h2>
+                        <p class="page-section__desc">下面整理十种常见味型及其代表菜，可作为点菜时的“风味索引”。</p>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">味型</th>
+                                    <th scope="col">代表菜</th>
+                                    <th scope="col">风味特征</th>
+                                    <th scope="col">常见食材</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>麻辣</td>
+                                    <td>麻婆豆腐</td>
+                                    <td>花椒之麻在前，辣椒之辣在后，麻而不木</td>
+                                    <td>豆腐、牛肉、兔</td>
+                                </tr>
+                                <tr>
+                                    <td>红油</td>
+                                    <td>钟水饺、夫妻肺片</td>
+                                    <td>色泽红亮，辣而不燥，回味带甜</td>
+                                    <td>凉菜、面食</td>
+                                </tr>
+                                <tr>
+                                    <td>鱼香</td>
+                                    <td class="is-accent">鱼香肉丝</td>
+                                    <td>泡椒、姜蒜、糖醋合出“鱼香”，菜里并无鱼</td>
+                                    <td>肉丝、茄子</td>
+                                </tr>
+                                <tr>
+                                    <td>宫保</td>
+                                    <td>宫保鸡丁</td>
+                                    <td>糊辣荔枝味，甜酸微辣，葱香收口</td>
+                                    <td>鸡丁、虾球</td>
+                                </tr>
+                                <tr>
+                                    <td>怪味</td>
+                                    <td>怪味鸡丝</td>
+                                    <td>麻、辣、甜、咸、酸、鲜、香七味并陈</td>
+                                    <td>鸡丝、花生</td>
+                                    </tr>
+                                <tr>
+                                    <td>椒麻</td>
+                                    <td>椒麻鸡</td>
+                                    <td>花椒与葱叶剁茸，清麻鲜香，不重油</td>
+                                    <td>鸡、兔</td>
+                                </tr>
+                                <tr>
+                                    <td>蒜泥</td>
+                                    <td>蒜泥白肉</td>
+                                    <td>蒜香浓烈，红油打底，肥而不腻</td>
+                                    <td>白肉、时蔬</td>
+                                </tr>
+                                <tr>
+                                    <td>家常</td>
+                                    <td>家常豆腐</td>
+                                    <td>豆瓣酱提味，咸鲜微辣，最见锅气</td>
+                                    <td>豆腐、血旺</td>
+                                </tr>
+                                <tr>
+                                    <td>陈皮</td>
+                                    <td>陈皮兔丁</td>
+                                    <td>陈皮回甘，麻辣收口，越嚼越香</td>
+                                    <td>兔丁、牛肉</td>
+                                </tr>
+                                <tr>
+                                    <td>甜咸</td>
+                                    <td>甜烧白</td>
+                                    <td>糯米夹豆沙，甜而不腻，宴席压轴</td>
+                                    <td>五花肉、糯米</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="table-note">味型划分参考川菜烹饪传统，家常做法会因地域与口味略有差异。</p>
+                </section>
+
+                <!-- 三张卡 -->
+                <section class="page-section" aria-label="三样成都小吃">
+                    <div class="page-section__head">
+                        <span class="section-eyebrow">CHAPTER 03</span>
+                        <h2 class="page-section__title">三样成都小吃</h2>
+                        <p class="page-section__desc">一碗面、一盘饺、半只鸭，成都人的下午茶不在茶楼，在街边。</p>
+                    </div>
+
+                    <div class="tile-grid">
+                        <article class="tile">
+                            <img src="images/dandanmian.jpg" alt="白瓷碗红油担担面" loading="lazy">
+                            <div class="tile__body">
+                                <p class="tile__meta">面食</p>
+                                <h3 class="tile__title">担担面</h3>
+                                <p class="tile__text">细面配肉臊、芽菜、花生碎，红油一拌，麻香先到，辣味后随。</p>
+                            </div>
+                        </article>
+                        <article class="tile">
+                            <img src="images/zhongshuijiao.jpg" alt="白瓷盘红油钟水饺" loading="lazy">
+                            <div class="tile__body">
+                                <p class="tile__meta">小吃</p>
+                                <h3 class="tile__title">钟水饺</h3>
+                                <p class="tile__text">皮薄馅嫩，淋红油与蒜泥，甜辣交织，是成都小吃的甜口代表。</p>
+                            </div>
+                        </article>
+                        <article class="tile">
+                            <img src="images/tianpiya.jpg" alt="枣红油亮的甜皮鸭" loading="lazy">
+                            <div class="tile__body">
+                                <p class="tile__meta">卤味</p>
+                                <h3 class="tile__title">甜皮鸭</h3>
+                                <p class="tile__text">先卤后炸再挂糖，皮脆肉嫩，甜咸之间有一层薄薄的糖壳。</p>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- 做法步骤 + 食材清单 -->
+                <section class="page-section" aria-label="担担面做法">
+                    <div class="page-section__head">
+                        <span class="section-eyebrow">CHAPTER 04</span>
+                        <h2 class="page-section__title">一碗担担面的做法</h2>
+                        <p class="page-section__desc">家庭版做法，五步出锅，重点在肉臊与红油的比例。</p>
+                    </div>
+
+                    <div class="split">
+                        <div class="split__text">
+                            <ol class="steps">
+                                <li>
+                                    <span class="steps__no">1</span>
+                                    <div class="steps__body">
+                                        <strong>炒肉臊</strong>
+                                        <p>猪肉末下锅，中火煸干水分，加料酒、酱油、甜面酱炒至酥香。</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <span class="steps__no">2</span>
+                                    <div class="steps__body">
+                                        <strong>备芽菜</strong>
+                                        <p>宜宾芽菜洗净切碎，挤干水分，与肉臊同炒出香，盛出备用。</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <span class="steps__no">3</span>
+                                    <div class="steps__body">
+                                        <strong>调碗底</strong>
+                                        <p>碗中放红油、生抽、香醋、花椒面、蒜末、少许糖，搅匀。</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <span class="steps__no">4</span>
+                                    <div class="steps__body">
+                                        <strong>煮面</strong>
+                                        <p>细碱水面下沸水，断生即捞，留一勺面汤在碗里，让调料化开。</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <span class="steps__no">5</span>
+                                    <div class="steps__body">
+                                        <strong>组合</strong>
+                                        <p>面入碗，铺肉臊、芽菜、花生碎、葱花，吃前从碗底向上拌匀。</p>
+                                    </div>
+                                </li>
+                            </ol>
+                        </div>
+                        <div class="split__media">
+                            <img src="images/chuanchuan.jpg" alt="竹签串串插在红油锅里" loading="lazy">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 食材清单（无序列表） -->
+                <section class="page-section" aria-label="食材清单">
+                    <div class="page-section__head">
+                        <span class="section-eyebrow">CHAPTER 05</span>
+                        <h2 class="page-section__title">备料清单</h2>
+                        <p class="page-section__desc">按两人份准备，红油可按口味增减。</p>
+                    </div>
+                    <ul class="spec-list">
+                        <li><b>✓</b>细碱水面 200g</li>
+                        <li><b>✓</b>猪肉末 100g</li>
+                        <li><b>✓</b>宜宾芽菜 30g</li>
+                        <li><b>✓</b>红油辣子 2 勺</li>
+                        <li><b>✓</b>花椒面 少许</li>
+                        <li><b>✓</b>花生碎、葱花 适量</li>
+                    </ul>
+                </section>
+
+                <blockquote class="quote-block">
+                    <p>“辣是明的，香是暗的。川菜的好，多半在那一层看不见的香里。”</p>
+                    <cite>—— 川菜老师傅的灶边话</cite>
+                </blockquote>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer__inner">
+            <div class="footer__cols">
+                <div class="footer__col">
+                    <h3 class="footer__col-title">联系地址</h3>
+                    <div class="footer__contact">
+                        <strong>巴适小集</strong>
+                        四川省成都市锦江区春熙路<br>
+                        联系电话：028-8888 8888<br>
+                        服务邮箱：service@guofeng.cn
+                    </div>
+                </div>
+                <div class="footer__col">
+                    <h3 class="footer__col-title">站点导航</h3>
+                    <ul class="footer__links">
+                        <li><a href="index.html">首页</a></li>
+                        <li><a href="culture.html">非遗文化</a></li>
+                        <li><a href="food.html">川味食单</a></li>
+                        <li><a href="about.html">关于我们</a></li>
+                    </ul>
+                </div>
+                <div class="footer__col">
+                    <h3 class="footer__col-title">设计灵感</h3>
+                    <div class="footer__contact">
+                        锦与茶：从成都的织物与茶汤里取色<br>
+                        水墨铺底，宣纸留白，朱印落款<br>
+                        <a href="about.html#design">了解设计灵感</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p class="footer__author">设计与制作：邱荣杰　|　学号 243817311721　|　前端课程设计作品</p>
+                <p class="footer__copyright">© 2026 巴适小集 · 新中式现代电商 | 前端课程设计作品 · 保留所有权利</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="js/nav.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/pages.js"></script>
+    <audio id="bgm" src="audio/lantingxu.flac" loop preload="metadata"></audio>
+    <script src="js/bgm.js"></script>
+</body>
+</html>

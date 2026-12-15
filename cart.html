@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="巴适小集 · 购物车：核对商品、调整数量并完成结算。">
+    <title>购物车 · 巴适小集</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/cart.css">
+</head>
+<body>
+
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="nav">
+                <a href="index.html" class="nav__logo">
+                    <span class="logo-mark">巴</span>
+                    <span class="logo-text">巴适小集</span>
+                </a>
+                <ul class="nav__menu">
+                    <li><a href="index.html" class="nav__link">首页</a></li>
+                    <li><a href="culture.html" class="nav__link">非遗文化</a></li>
+                    <li><a href="food.html" class="nav__link">川味食单</a></li>
+                    <li><a href="index.html#spots" class="nav__link">全部商品</a></li>
+                    <li><a href="about.html" class="nav__link">关于我们</a></li>
+                </ul>
+                <div class="nav__actions">
+                    <div class="search-box">
+                        <label class="search-label" for="site-search">搜索商品</label>
+                        <input type="search" id="site-search" class="search__input" placeholder="搜索商品、美食..." autocomplete="off">
+                        <button type="button" class="search__btn" aria-label="搜索">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="nav__user" id="navUser"></div>
+                                        <button type="button" class="nav__bgm" id="bgmBtn" aria-label="播放背景音乐" aria-pressed="false" title="播放：《兰亭序》">
+                        <svg class="nav__bgm-icon nav__bgm-icon--play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M9 18V6l10-2v12"></path>
+                            <circle cx="6.5" cy="18" r="2.5"></circle>
+                            <circle cx="16.5" cy="16" r="2.5"></circle>
+                        </svg>
+                        <svg class="nav__bgm-icon nav__bgm-icon--pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                            <path d="M9.5 6v12"></path>
+                            <path d="M14.5 6v12"></path>
+                        </svg>
+                    </button>
+<a href="cart.html" class="nav__cart nav__cart--active" id="cartBtn" aria-label="购物车">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M6 6h15l-1.5 9h-12z"></path>
+                            <path d="M6 6l-1.5-3H2"></path>
+                            <circle cx="9" cy="20" r="1.4"></circle>
+                            <circle cx="18" cy="20" r="1.4"></circle>
+                        </svg>
+                        <span class="nav__cart-badge" id="cartBadge">0</span>
+                    </a>
+                    <button type="button" class="nav__more" aria-label="更多">≡</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="cart-page">
+
+        <div class="cart-head">
+            <div class="container">
+                <nav class="cart-crumb" aria-label="面包屑">
+                    <a href="index.html">首页</a>
+                    <span>/</span>
+                    <span>购物车</span>
+                </nav>
+                <div class="cart-head__row">
+                    <div>
+                        <h1 class="cart-head__title">购物车</h1>
+                        <p class="cart-head__sub">核对商品与数量，确认无误后即可结算。</p>
+                    </div>
+                    <a href="index.html#spots" class="cart-head__link">← 继续挑选好物</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="container cart-layout">
+            <!-- 商品列表由 js/cart.js 渲染 -->
+            <section class="cart-list" id="cartList" aria-live="polite"></section>
+
+            <!-- 结算汇总 -->
+            <aside class="cart-sum" aria-label="结算汇总">
+                <h2 class="cart-sum__title">结算明细</h2>
+
+                <dl class="cart-sum__rows">
+                    <div class="cart-sum__row">
+                        <dt>商品件数</dt>
+                        <dd><span id="sumQty">0</span> 件</dd>
+                    </div>
+                    <div class="cart-sum__row">
+                        <dt>商品金额</dt>
+                        <dd>¥ <span id="sumGoods">0</span></dd>
+                    </div>
+                    <div class="cart-sum__row">
+                        <dt>运费</dt>
+                        <dd id="sumShip">¥ 0</dd>
+                    </div>
+                    <div class="cart-sum__row cart-sum__row--tip">
+                        <dt>提示</dt>
+                        <dd>满 ¥99 免运费</dd>
+                    </div>
+                </dl>
+
+                <div class="cart-sum__total">
+                    <span>应付总额</span>
+                    <strong>¥ <span id="sumPay">0</span></strong>
+                </div>
+
+                <button type="button" class="cart-sum__btn" id="checkoutBtn" disabled>去结算</button>
+                <p class="cart-sum__note">本站为课程设计作品，支付流程为本地模拟，不产生真实交易。</p>
+            </aside>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer__inner">
+            <div class="footer__cols">
+                <div class="footer__col">
+                    <h3 class="footer__col-title">联系地址</h3>
+                    <div class="footer__contact">
+                        <strong>巴适小集</strong>
+                        四川省成都市锦江区春熙路<br>
+                        联系电话：028-8888 8888<br>
+                        服务邮箱：service@guofeng.cn
+                    </div>
+                </div>
+                <div class="footer__col">
+                    <h3 class="footer__col-title">站点导航</h3>
+                    <ul class="footer__links">
+                        <li><a href="index.html">首页</a></li>
+                        <li><a href="culture.html">非遗文化</a></li>
+                        <li><a href="food.html">川味食单</a></li>
+                        <li><a href="about.html">关于我们</a></li>
+                    </ul>
+                </div>
+                <div class="footer__col">
+                    <h3 class="footer__col-title">设计灵感</h3>
+                    <div class="footer__contact">
+                        锦与茶：从成都的织物与茶汤里取色<br>
+                        水墨铺底，宣纸留白，朱印落款<br>
+                        <a href="about.html#design">了解设计灵感</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p class="footer__author">设计与制作：邱荣杰　|　学号 243817311721　|　前端课程设计作品</p>
+                <p class="footer__copyright">© 2026 巴适小集 · 新中式现代电商 | 前端课程设计作品 · 保留所有权利</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 结算弹窗：收货信息 + 支付方式 + 结果 -->
+    <div class="pay-modal" id="payModal" hidden>
+        <div class="pay-modal__mask" data-close="1"></div>
+        <div class="pay-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="payTitle">
+            <header class="pay-modal__head">
+                <h2 class="pay-modal__title" id="payTitle">确认订单</h2>
+                <button type="button" class="pay-modal__close" id="payClose" aria-label="关闭">×</button>
+            </header>
+
+            <div class="pay-modal__body" id="payBody">
+                <form class="pay-form" id="payForm" novalidate>
+                    <div class="pay-form__field">
+                        <label for="payName">收货人</label>
+                        <input type="text" id="payName" name="payName" placeholder="请输入收货人姓名" autocomplete="name">
+                        <p class="pay-form__error" id="payNameError"></p>
+                    </div>
+
+                    <div class="pay-form__field">
+                        <label for="payPhone">手机号码</label>
+                        <input type="tel" id="payPhone" name="payPhone" placeholder="11 位手机号" maxlength="11" autocomplete="tel">
+                        <p class="pay-form__error" id="payPhoneError"></p>
+                    </div>
+
+                    <div class="pay-form__field">
+                        <label for="payAddress">收货地址</label>
+                        <input type="text" id="payAddress" name="payAddress" placeholder="省 / 市 / 区 / 详细地址">
+                        <p class="pay-form__error" id="payAddressError"></p>
+                    </div>
+
+                    <fieldset class="pay-form__methods">
+                        <legend>支付方式</legend>
+                        <label class="pay-method">
+                            <input type="radio" name="payMethod" value="微信支付" checked>
+                            <span>微信支付</span>
+                        </label>
+                        <label class="pay-method">
+                            <input type="radio" name="payMethod" value="支付宝">
+                            <span>支付宝</span>
+                        </label>
+                        <label class="pay-method">
+                            <input type="radio" name="payMethod" value="银行卡">
+                            <span>银行卡</span>
+                        </label>
+                    </fieldset>
+
+                    <div class="pay-form__amount">
+                        <span>应付金额</span>
+                        <strong>¥ <span id="modalPay">0</span></strong>
+                    </div>
+
+                    <button type="submit" class="pay-form__submit" id="paySubmit">确认支付</button>
+                </form>
+
+                <div class="pay-success" id="paySuccess" hidden>
+                    <div class="pay-success__mark">✓</div>
+                    <h3 class="pay-success__title">支付成功</h3>
+                    <p class="pay-success__text">
+                        订单号 <strong id="orderNo">—</strong><br>
+                        实付 ¥ <strong id="paidAmount">0</strong>，我们已收到你的订单。
+                    </p>
+                    <a href="index.html" class="pay-success__btn">继续逛逛</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="js/nav.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/pages.js"></script>
+    <script src="js/cart.js"></script>
+    <audio id="bgm" src="audio/lantingxu.flac" loop preload="metadata"></audio>
+    <script src="js/bgm.js"></script>
+</body>
+</html>

@@ -1,0 +1,630 @@
+/* ============================================================
+   巴适小集 · 子页面共用样式
+   用于 culture.html / food.html / about.html
+   依赖 css/style.css 中的变量、.header/.footer/.btn 等基础组件
+   ============================================================ */
+
+/* ---------------- 页面头图 ---------------- */
+.page-hero {
+    position: relative;
+    display: flex; /* Flex布局：内容贴底对齐 */
+    align-items: flex-end;
+    min-height: 380px;
+    padding-top: 96px; /* 让出固定导航高度 */
+    background-size: cover;
+    background-position: center 38%;
+    background-repeat: no-repeat;
+    background-color: #2A3733;
+}
+/* 知识点：统一用中性深色渐变压暗图片，只降明度不改色相，白字才稳 */
+.page-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg,
+        rgba(14, 20, 18, 0.42) 0%,
+        rgba(14, 20, 18, 0.26) 40%,
+        rgba(14, 20, 18, 0.72) 100%);
+}
+
+.page-hero--culture { background-image: url('../images/wenshu.jpg'); }
+.page-hero--food    { background-image: url('../images/huoguo.jpg'); }
+.page-hero--about   { background-image: url('../images/renmin.jpg'); }
+
+.page-hero__inner {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    padding-bottom: 52px;
+    color: #fff;
+}
+
+/* 面包屑：替代空链接，给用户明确的位置感 */
+.crumb {
+    display: flex; /* Flex布局：层级横向排列 */
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+    font-size: 12.5px;
+    letter-spacing: 1.2px;
+    color: rgba(255, 255, 255, 0.72);
+}
+.crumb a {
+    color: rgba(255, 255, 255, 0.88);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+    padding-bottom: 1px;
+    transition: var(--transition);
+}
+.crumb a:hover {
+    color: #fff;
+    border-bottom-color: #fff;
+}
+
+.page-hero__title {
+    margin: 0 0 12px;
+    font-family: "Songti SC", "STSong", "Noto Serif SC", "SimSun", serif;
+    font-size: 42px;
+    font-weight: 600;
+    letter-spacing: 10px;
+    text-shadow: 0 3px 22px rgba(0, 0, 0, 0.3);
+}
+.page-hero__sub {
+    margin: 0;
+    max-width: 820px;
+    font-size: 13.5px;
+    line-height: 1.9;
+    letter-spacing: 1.6px;
+    color: rgba(255, 255, 255, 0.86);
+}
+
+/* ---------------- 正文区 ---------------- */
+.page-body {
+    padding: 62px 0 40px;
+    background-color: var(--color-bg);
+}
+
+.page-section {
+    margin-bottom: 68px;
+}
+.page-section__head {
+    max-width: 760px;
+    margin-bottom: 28px;
+}
+.section-eyebrow {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 11.5px;
+    letter-spacing: 4px;
+    color: var(--color-primary);
+}
+.page-section__title {
+    margin: 0 0 12px;
+    font-family: "Songti SC", "STSong", "Noto Serif SC", serif;
+    font-size: 27px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    color: var(--color-text);
+}
+.page-section__desc {
+    margin: 0;
+    font-size: 14px;
+    line-height: 2;
+    color: var(--color-text-secondary);
+}
+
+/* ---------------- 图文双栏 ---------------- */
+.split {
+    display: flex; /* Flex布局：左图右文 */
+    align-items: center;
+    gap: 46px;
+}
+.split__media {
+    flex: 0 0 46%;
+}
+.split__media img {
+    width: 100%;
+    height: 340px;
+    object-fit: cover;
+    border-radius: 14px;
+    box-shadow: var(--shadow-md);
+}
+.split__text {
+    flex: 1; /* Flex：文字区占满剩余宽度 */
+}
+.split__text p {
+    margin: 0 0 16px;
+    font-size: 14.5px;
+    line-height: 2.05;
+    color: var(--color-text-secondary);
+    text-indent: 2em; /* 中文段落首行缩进，阅读更顺 */
+}
+.split__text p:last-child {
+    margin-bottom: 0;
+}
+.split--reverse {
+    flex-direction: row-reverse; /* 交替排版，避免整页一个节奏 */
+}
+
+/* ---------------- 卡片组 ---------------- */
+.tile-grid {
+    display: grid; /* Grid布局：三列自适应卡片 */
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+.tile {
+    overflow: hidden;
+    background-color: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    transition: var(--transition);
+}
+.tile:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+    border-color: rgba(0, 139, 116, 0.28);
+}
+.tile img {
+    width: 100%;
+    height: 172px;
+    object-fit: cover;
+}
+.tile__body {
+    padding: 18px 20px 22px;
+}
+.tile__title {
+    margin: 0 0 8px;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--color-text);
+}
+.tile__meta {
+    margin: 0 0 8px;
+    font-size: 11.5px;
+    letter-spacing: 1.5px;
+    color: var(--color-accent);
+}
+.tile__text {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.85;
+    color: var(--color-text-secondary);
+}
+
+/* ---------------- 数据表格 ---------------- */
+.table-wrap {
+    overflow-x: auto;
+    background-color: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    box-shadow: var(--shadow-sm);
+}
+.data-table {
+    width: 100%;
+    min-width: 640px;
+    border-collapse: collapse;
+}
+.data-table thead th {
+    padding: 15px 18px;
+    background-color: rgba(0, 139, 116, 0.075);
+    border-bottom: 1px solid rgba(0, 139, 116, 0.18);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-align: left;
+    color: var(--color-primary);
+    white-space: nowrap;
+}
+.data-table tbody td {
+    padding: 13px 18px;
+    border-bottom: 1px solid var(--color-border);
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--color-text-secondary);
+}
+.data-table tbody td:first-child {
+    color: var(--color-text);
+    font-weight: 600;
+}
+.data-table tbody tr:hover {
+    background-color: rgba(0, 139, 116, 0.045);
+}
+.data-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+.data-table td.is-accent {
+    color: var(--color-accent);
+    font-weight: 600;
+}
+.table-note {
+    margin: 12px 0 0;
+    font-size: 11.5px;
+    color: #9aa19d;
+}
+
+/* ---------------- 有序步骤列表 ---------------- */
+.steps {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.steps li {
+    display: flex; /* Flex布局：序号与说明横向对齐 */
+    align-items: flex-start;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px dashed var(--color-border);
+}
+.steps li:last-child {
+    border-bottom: 0;
+}
+.steps__no {
+    flex: 0 0 auto;
+    width: 28px;
+    height: 28px;
+    display: flex; /* Flex布局：数字居中 */
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(0, 139, 116, 0.3);
+    border-radius: 50%;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--color-primary);
+}
+.steps__body strong {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 14px;
+    color: var(--color-text);
+}
+.steps__body p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--color-text-secondary);
+}
+
+/* ---------------- 视频与音频 ---------------- */
+.video-card {
+    overflow: hidden;
+    background-color: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: 14px;
+    box-shadow: var(--shadow-sm);
+}
+.video-card video {
+    display: block;
+    width: 100%;
+    max-height: 560px;
+    background-color: #0C1210;
+}
+/* 播放器外框：相对定位做容器，视频绝对铺满，锁定 16:9 比例 */
+.video-card__frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background-color: #0C1210;
+}
+.video-card__frame iframe,
+.video-card__frame video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    object-fit: contain;
+    background-color: #0C1210;
+}
+/* 视频文件缺失或格式不支持时的兜底文案 */
+.video-fallback {
+    margin: 0;
+    padding: 40px 24px;
+    text-align: center;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.72);
+}
+/* 竖屏片源：不再用 16:9 撑成大方块，改成限定高度、按片源比例收窄并居中 */
+.video-card__frame--portrait {
+    aspect-ratio: auto;
+    height: min(72vh, 620px);
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto;
+    display: flex; /* Flex布局：竖屏视频居中，两侧不留大片黑底 */
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    overflow: hidden;
+}
+.video-card__frame--portrait video {
+    position: static;
+    width: auto;
+    height: 100%;
+    max-width: 100%;
+}
+
+/* 视频封面：整块按钮铺满 16:9 容器，点击后由 pages.js 注入播放器 */
+.video-cover {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    cursor: pointer;
+    background-color: #0C1210;
+    overflow: hidden;
+}
+.video-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.92;
+    transition: transform 0.6s ease, opacity 0.3s ease;
+}
+.video-cover::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, rgba(10, 16, 14, 0.18), rgba(10, 16, 14, 0.62));
+}
+.video-cover:hover img {
+    transform: scale(1.03);
+    opacity: 1;
+}
+.video-cover__play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    width: 76px;
+    height: 76px;
+    display: flex; /* Flex布局：三角符号居中 */
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.9);
+    color: var(--color-primary);
+    font-size: 22px;
+    text-indent: 4px;
+    box-shadow: 0 10px 34px rgba(0, 0, 0, 0.32);
+    transition: var(--transition);
+}
+.video-cover:hover .video-cover__play {
+    background-color: #fff;
+    transform: translate(-50%, -50%) scale(1.08);
+}
+.video-cover__meta {
+    position: absolute;
+    left: 24px;
+    bottom: 20px;
+    z-index: 2;
+    font-size: 13px;
+    letter-spacing: 1.2px;
+    color: rgba(255, 255, 255, 0.92);
+}
+.video-card__cap a {
+    color: var(--color-primary);
+    border-bottom: 1px solid rgba(0, 139, 116, 0.3);
+    padding-bottom: 1px;
+    transition: var(--transition);
+}
+.video-card__cap a:hover {
+    border-bottom-color: var(--color-primary);
+}
+.video-card__cap {
+    padding: 14px 20px;
+    font-size: 12.5px;
+    letter-spacing: 0.8px;
+    color: var(--color-text-secondary);
+    border-top: 1px solid var(--color-border);
+}
+
+.audio-card {
+    display: flex; /* Flex布局：图标、文案、播放器横向排列 */
+    align-items: center;
+    gap: 18px;
+    padding: 16px 22px;
+    background-color: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    box-shadow: var(--shadow-sm);
+}
+.audio-card__icon {
+    flex: 0 0 auto;
+    width: 40px;
+    height: 40px;
+    display: flex; /* Flex布局：图标居中 */
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: rgba(0, 139, 116, 0.1);
+    color: var(--color-primary);
+}
+.audio-card__icon svg {
+    width: 18px;
+    height: 18px;
+}
+.audio-card__text strong {
+    display: block;
+    font-size: 13.5px;
+    color: var(--color-text);
+}
+.audio-card__text span {
+    font-size: 11.5px;
+    color: #9aa19d;
+}
+.audio-card audio {
+    flex: 1; /* Flex：播放器占满剩余宽度 */
+    min-width: 180px;
+    height: 38px;
+}
+
+/* ---------------- 引文块 ---------------- */
+.quote-block {
+    margin: 0;
+    padding: 30px 34px;
+    border-left: 3px solid rgba(0, 139, 116, 0.34);
+    background-color: rgba(0, 139, 116, 0.045);
+    border-radius: 0 10px 10px 0;
+}
+.quote-block p {
+    margin: 0 0 10px;
+    font-family: "Songti SC", "STSong", serif;
+    font-size: 19px;
+    line-height: 1.9;
+    letter-spacing: 2px;
+    color: var(--color-text);
+}
+.quote-block cite {
+    font-size: 12.5px;
+    font-style: normal;
+    color: var(--color-text-secondary);
+}
+
+/* ---------------- 团队卡片 ---------------- */
+.team-grid {
+    display: grid; /* Grid布局：三列团队卡片 */
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+.team-card {
+    padding: 28px 22px;
+    text-align: center;
+    background-color: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    transition: var(--transition);
+}
+.team-card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-4px);
+}
+.team-card__avatar {
+    width: 62px;
+    height: 62px;
+    margin: 0 auto 14px;
+    display: flex; /* Flex布局：首字居中 */
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-hover));
+    color: #fff;
+    font-family: "Songti SC", "STSong", serif;
+    font-size: 24px;
+}
+.team-card__name {
+    margin: 0 0 4px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--color-text);
+}
+.team-card__role {
+    margin: 0 0 12px;
+    font-size: 11.5px;
+    letter-spacing: 2px;
+    color: var(--color-accent);
+}
+.team-card__text {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.85;
+    color: var(--color-text-secondary);
+}
+
+/* ---------------- 技术点清单 ---------------- */
+.spec-list {
+    display: grid; /* Grid布局：两列考点清单 */
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px 30px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.spec-list li {
+    display: flex; /* Flex布局：勾选标记与文字横向对齐 */
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--color-border);
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--color-text-secondary);
+}
+.spec-list b {
+    flex: 0 0 auto;
+    width: 16px;
+    height: 16px;
+    margin-top: 2px;
+    display: flex; /* Flex布局：勾号居中 */
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: rgba(0, 139, 116, 0.12);
+    color: var(--color-primary);
+    font-size: 10px;
+}
+
+/* ---------------- 响应式 ---------------- */
+@media (max-width: 992px) {
+    .split {
+        flex-direction: column;
+        gap: 26px;
+    }
+    .split__media {
+        flex: 0 0 auto;
+        width: 100%;
+    }
+    .split__media img {
+        height: 280px;
+    }
+    .tile-grid,
+    .team-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .page-hero {
+        min-height: 320px;
+    }
+}
+
+@media (max-width: 768px) {
+    .page-hero {
+        min-height: 280px;
+        padding-top: 84px;
+        background-position: center 42%;
+    }
+    .page-hero__inner {
+        padding-bottom: 38px;
+    }
+    .page-hero__title {
+        font-size: 28px;
+        letter-spacing: 6px;
+    }
+    .page-hero__sub {
+        font-size: 12.5px;
+        letter-spacing: 1px;
+    }
+    .page-body {
+        padding: 40px 0 24px;
+    }
+    .page-section {
+        margin-bottom: 48px;
+    }
+    .tile-grid,
+    .team-grid {
+        grid-template-columns: 1fr;
+    }
+    .spec-list {
+        grid-template-columns: 1fr;
+    }
+    .audio-card {
+        flex-wrap: wrap;
+    }
+    .audio-card audio {
+        flex: 1 1 100%;
+    }
+    .quote-block {
+        padding: 24px;
+    }
+}
