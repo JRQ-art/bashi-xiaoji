@@ -9,3 +9,7 @@ desktop.ini
 
 # 日志
 *.log
+
+# 大体积原始素材（站点使用压缩版，原件不进仓库）
+audio/lantingxu.flac
+video/demo.mp4

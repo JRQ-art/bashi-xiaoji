@@ -23,7 +23,7 @@ sl/
 ├── images/             28 张配图（含非遗封面、演示视频封面）
 ├── css/                style.css / pages.css / auth.css / cart.css
 ├── js/                 script.js / pages.js / nav.js / auth.js / cart.js / bgm.js / video.js
-├── audio/              ambient.wav（环境音）· lantingxu.flac（背景音乐）
+├── audio/              ambient.wav（环境音）· lantingxu.mp3（背景音乐，192k）
 └── video/              shuxiu.mp4（非遗短片）· demo.mp4（作品演示录屏）
 ```
 
@@ -75,9 +75,8 @@ git push -u origin main
 https://<你的用户名>.github.io/<仓库名>/
 ```
 
-> 注意：`audio/lantingxu.flac` 约 27MB，超过 GitHub 网页端单文件 25MB 的上传上限，请用上面的 `git push` 命令行方式提交，不要用网页拖拽上传。
-> 若想减小仓库体积，可先转码为 MP3 再替换 `index.html` 等页面里的 `<audio id="bgm" src="...">`：
-> `ffmpeg -i audio/lantingxu.flac -b:a 128k audio/lantingxu.mp3`
+> 背景音乐已从 27MB 的 FLAC 转码为 5.8MB 的 MP3（192kbps），六个页面统一引用 `audio/lantingxu.mp3`，点播放后等待时间从数十秒降到一两秒。
+> 无损原文件 `audio/lantingxu.flac` 仅保留在本地，未纳入仓库。
 
 ## 作品演示视频
 
