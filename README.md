@@ -36,12 +36,13 @@ sl/
 | CSS 选择器与盒模型 | `css/style.css` |
 | Flex / Grid 布局 | 全站（80+ 处 Flex、4 处 Grid） |
 | 表格 | `culture.html`、`food.html`、`about.html` |
-| 无序列表 / 有序列表 | 导航与页脚用 `ul`；盖碗茶三步、担担面五步用 `ol` |
+| 无序列表 / 有序列表 | 导航与页脚用 `ul`；蜀绣工艺流程、盖碗茶三步、担担面五步用 `ol` |
 | 表单控件 | `login.html`（登录/注册）、`cart.html`（结算）、首页搜索框 |
 | 音频 | `about.html` 环境音 + 全站背景音乐（导航音符按钮） |
 | 视频 | `culture.html` 非遗短片、`about.html` 作品演示 |
 | 动画 | 8 组 `@keyframes` + 100+ 处 `transition` |
-| JavaScript 交互 | 轮播、分类筛选、搜索、表单校验、localStorage 购物车与账号 |
+| JavaScript 交互 | 轮播、分类筛选、搜索、商品详情弹层、表单校验、localStorage 购物车与账号 |
+| 无障碍细节 | `:focus-visible` 键盘焦点、`aria-label` / `role="dialog"`、`prefers-reduced-motion` 降级 |
 | 响应式 | 992 / 768 / 480 三档断点，手机端汉堡菜单 |
 
 ## 本地预览

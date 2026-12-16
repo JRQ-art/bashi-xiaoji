@@ -1458,3 +1458,245 @@ img { max-width: 100%; display: block; }
         height: 17px;
     }
 }
+/* ---------------- 商品详情弹层（点卡片打开，不跳转页面） ---------------- */
+.detail-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex; /* Flex布局：弹层在视口内水平垂直居中 */
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+.detail-modal[hidden] {
+    display: none;
+}
+.detail-modal__mask {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(24, 30, 28, 0.52);
+    animation: detailMaskIn 0.3s ease both;
+}
+.detail-modal__panel {
+    position: relative;
+    z-index: 1;
+    display: grid; /* Grid布局：左图右信息两栏 */
+    grid-template-columns: 46% 1fr;
+    width: min(920px, 100%);
+    max-height: min(660px, calc(100vh - 48px));
+    background-color: #fff;
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 26px 70px rgba(18, 26, 24, 0.28);
+    animation: detailPanelIn 0.34s cubic-bezier(0.22, 0.8, 0.28, 1) both;
+}
+/* 面板是容器而非控件，聚焦时不画描边，避免抢视觉 */
+.detail-modal__panel:focus {
+    outline: none;
+}
+.detail-modal__close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 2;
+    width: 34px;
+    height: 34px;
+    border: 0;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.88);
+    color: #4a4a4a;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    transition: var(--transition);
+}
+.detail-modal__close:hover {
+    background-color: var(--color-primary);
+    color: #fff;
+}
+.detail-modal__media {
+    background-color: #eef3f1;
+}
+.detail-modal__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+.detail-modal__body {
+    display: flex; /* Flex布局：纵向排列标题、描述、规格、购买区 */
+    flex-direction: column;
+    padding: 34px 34px 28px;
+    overflow-y: auto;
+}
+.detail-modal__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+.detail-modal__tags span {
+    padding: 3px 10px;
+    border: 1px solid var(--color-border);
+    border-radius: 2px;
+    font-size: 11.5px;
+    letter-spacing: 0.06em;
+    color: var(--color-primary);
+}
+.detail-modal__title {
+    margin: 0 0 10px;
+    font-family: "Songti SC", "STSong", "Noto Serif SC", serif;
+    font-size: 27px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--color-text);
+}
+.detail-modal__desc {
+    margin: 0 0 18px;
+    font-size: 13.5px;
+    line-height: 1.95;
+    color: var(--color-text-secondary);
+}
+.detail-modal__specs {
+    margin: 0 0 22px;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--color-border);
+}
+.detail-modal__specs li {
+    padding: 9px 0;
+    border-bottom: 1px dashed var(--color-border);
+    font-size: 12.5px;
+    color: var(--color-text-secondary);
+}
+.detail-modal__buy {
+    display: flex; /* Flex布局：价格与数量选择器两端对齐 */
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: auto;
+    padding-top: 4px;
+}
+.detail-modal__price {
+    font-family: "Songti SC", "STSong", "Noto Serif SC", serif;
+    font-size: 26px;
+    color: var(--color-accent);
+}
+.detail-modal__price small {
+    font-size: 14px;
+    margin-right: 2px;
+}
+.detail-modal__price span {
+    margin-left: 4px;
+    font-size: 12px;
+    color: var(--color-text-secondary);
+}
+.detail-modal__free {
+    font-size: 22px;
+    color: var(--color-primary);
+}
+.qty {
+    display: flex; /* Flex布局：减号、输入框、加号横向排列 */
+    align-items: center;
+    border: 1px solid var(--color-border);
+    border-radius: 2px;
+    overflow: hidden;
+}
+.qty__btn {
+    width: 32px;
+    height: 34px;
+    border: 0;
+    background-color: #faf9f4;
+    color: var(--color-text);
+    font-size: 15px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+.qty__btn:hover {
+    background-color: var(--color-primary);
+    color: #fff;
+}
+.qty__input {
+    width: 46px;
+    height: 34px;
+    border: 0;
+    border-left: 1px solid var(--color-border);
+    border-right: 1px solid var(--color-border);
+    text-align: center;
+    font-size: 13px;
+    color: var(--color-text);
+    background-color: #fff;
+    -moz-appearance: textfield;
+}
+.qty__input::-webkit-outer-spin-button,
+.qty__input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+.detail-modal__add {
+    width: 100%;
+    margin-top: 16px;
+}
+.detail-modal__note {
+    margin: 10px 0 0;
+    font-size: 11.5px;
+    color: var(--color-text-secondary);
+    text-align: center;
+}
+
+@keyframes detailMaskIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+@keyframes detailPanelIn {
+    from { opacity: 0; transform: translateY(16px) scale(0.985); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (max-width: 768px) {
+    .detail-modal {
+        padding: 0;
+        align-items: flex-end;
+    }
+    .detail-modal__panel {
+        grid-template-columns: 1fr;
+        grid-template-rows: 210px 1fr;
+        width: 100%;
+        max-height: 90vh;
+        border-radius: 6px 6px 0 0;
+    }
+    .detail-modal__body {
+        padding: 22px 20px 26px;
+    }
+    .detail-modal__title {
+        font-size: 22px;
+    }
+}
+
+/* ---------------- 无障碍与鼠标 / 键盘细节 ---------------- */
+/* 键盘 Tab 聚焦时才显示描边，鼠标点击不显示，避免破坏观感 */
+:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+}
+
+/* 卡片整体可点击，给出指针与标题变色提示 */
+.product-card {
+    cursor: pointer;
+}
+.product-card:hover .product-card__title,
+.product-card:focus-visible .product-card__title {
+    color: var(--color-primary);
+}
+
+/* 尊重系统“减少动态效果”设置：关掉所有动画与过渡 */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+    }
+}

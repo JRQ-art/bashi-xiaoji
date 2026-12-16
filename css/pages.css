@@ -605,6 +605,79 @@
     color: var(--color-text-secondary);
 }
 
+/* ---------------- 工艺流程时间轴（有序列表 + 竖向时间线） ---------------- */
+.craft {
+    position: relative;
+    margin: 8px 0 0;
+    padding: 0 0 0 36px;
+    max-width: 820px; /* 控制在舒适阅读宽度，右侧时长不会被甩到版面边缘 */
+    list-style: none;
+}
+/* 竖线：用一根渐隐的细线代替边框，末端自然收淡 */
+.craft::before {
+    content: '';
+    position: absolute;
+    left: 10px;
+    top: 8px;
+    bottom: 8px;
+    width: 1px;
+    background: linear-gradient(to bottom, rgba(0, 139, 116, 0.55), rgba(0, 139, 116, 0.12));
+}
+.craft__item {
+    position: relative;
+    padding-bottom: 30px;
+}
+.craft__item:last-child {
+    padding-bottom: 0;
+}
+.craft__item::before {
+    content: '';
+    position: absolute;
+    left: -31px;
+    top: 7px;
+    width: 9px;
+    height: 9px;
+    border: 1px solid var(--color-primary);
+    border-radius: 50%;
+    background-color: var(--color-bg);
+    box-shadow: 0 0 0 4px rgba(0, 139, 116, 0.10);
+}
+.craft__head {
+    display: flex; /* Flex布局：序号、标题、时长一行排开 */
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+.craft__no {
+    font-size: 10.5px;
+    letter-spacing: 0.2em;
+    color: var(--color-accent);
+}
+.craft__title {
+    margin: 0;
+    font-family: "Songti SC", "STSong", "Noto Serif SC", serif;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--color-text);
+}
+.craft__time {
+    margin-left: auto;
+    font-size: 12px;
+    color: var(--color-text-secondary);
+}
+.craft__text {
+    margin: 8px 0 0;
+    max-width: 66ch;
+    font-size: 13px;
+    line-height: 1.95;
+    color: var(--color-text-secondary);
+}
+.craft__key {
+    color: var(--color-primary);
+    border-bottom: 1px solid rgba(0, 139, 116, 0.35);
+}
+
 /* ---------------- 响应式 ---------------- */
 @media (max-width: 992px) {
     .split {
@@ -659,6 +732,15 @@
     }
     .project-links {
         grid-template-columns: 1fr;
+    }
+    .craft {
+        padding-left: 26px;
+    }
+    .craft__head {
+        gap: 6px 10px;
+    }
+    .craft__time {
+        margin-left: 0;
     }
     .audio-card {
         flex-wrap: wrap;

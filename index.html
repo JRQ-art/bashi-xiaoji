@@ -3,15 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="巴适小集 · 新中式现代电商，臻选成都景点门票与地道川味美食。">
-    <title>巴适小集 · 新中式现代商城首页</title>
+    <meta name="description" content="巴适小集 · 蜀地非遗与川味风物，臻选成都景点门票与地道川味美食。">
+    <title>巴适小集 · 蜀地非遗与川味风物</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
     <!-- 两侧固定悬浮广告 -->
     <div class="float-ad float-ad--left" aria-label="左侧悬浮广告">
-        新中式<br>限时优惠
+        巴适<br>限时优惠
     </div>
     <div class="float-ad float-ad--right" aria-label="右侧悬浮广告">
         青绿生活<br>臻选好物
@@ -101,7 +101,7 @@
                  data-subtitle="弘扬中国传统文化 · 蜀地非遗与川味风物 · 体验不一样的东方生活"></div>
             <div class="banner__slide banner__slide--2"
                  data-title="茶烟轻扬"
-                 data-subtitle="一席茶事，半日清欢 · 新中式茶器与东方美学"></div>
+                 data-subtitle="一席茶事，半日清欢 · 蜀地茶器与东方美学"></div>
             <div class="banner__slide banner__slide--3"
                  data-title="青绿生活"
                  data-subtitle="竹影苔痕入画 · 把庭院里的清雅带回日常"></div>
@@ -164,7 +164,7 @@
             <div class="container">
                 <div class="city-words__card">
                     <p class="city-words__text">“生活本应如茶，简淡如禅。”</p>
-                    <p class="city-words__author">—— 新中式生活</p>
+                    <p class="city-words__author">—— 巴适生活</p>
                 </div>
             </div>
         </section>
@@ -210,7 +210,7 @@
                     <a href="about.html#design">了解设计灵感</a>
                 </p>
                 <p class="footer__author">设计与制作：邱荣杰　|　学号 243817311721　|　前端课程设计作品</p>
-                <p class="footer__copyright">© 2026 巴适小集 · 新中式现代电商 | 前端课程设计作品 · 保留所有权利</p>
+                <p class="footer__copyright">© 2026 巴适小集 · 蜀地非遗与川味风物 | 前端课程设计作品 · 保留所有权利</p>
             </div>
         </div>
     </footer>
@@ -225,6 +225,33 @@
 
     <!-- 全局轻提示 -->
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <!-- 商品详情弹层：点卡片打开，不跳转新页面（原生 JS 控制显隐） -->
+    <div class="detail-modal" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle" hidden>
+        <div class="detail-modal__mask" data-detail-close></div>
+        <div class="detail-modal__panel" role="document" tabindex="-1">
+            <button type="button" class="detail-modal__close" id="detailClose" aria-label="关闭商品详情">×</button>
+            <div class="detail-modal__media">
+                <img id="detailImg" src="images/banner-1.jpg" alt="">
+            </div>
+            <div class="detail-modal__body">
+                <div class="detail-modal__tags" id="detailTags"></div>
+                <h2 class="detail-modal__title" id="detailTitle"></h2>
+                <p class="detail-modal__desc" id="detailDesc"></p>
+                <ul class="detail-modal__specs" id="detailSpecs"></ul>
+                <div class="detail-modal__buy">
+                    <div class="detail-modal__price" id="detailPrice"></div>
+                    <div class="qty">
+                        <button type="button" class="qty__btn" data-step="-1" aria-label="减少数量">−</button>
+                        <input class="qty__input" id="detailQty" type="number" min="1" max="99" value="1" aria-label="购买数量">
+                        <button type="button" class="qty__btn" data-step="1" aria-label="增加数量">+</button>
+                    </div>
+                </div>
+                <button type="button" class="btn btn--primary detail-modal__add" id="detailAdd">加入购物车</button>
+                <p class="detail-modal__note">本站为课程演示，不产生真实交易。</p>
+            </div>
+        </div>
+    </div>
 
     <script src="js/nav.js"></script>
     <script src="js/auth.js"></script>

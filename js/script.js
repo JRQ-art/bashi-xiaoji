@@ -123,6 +123,91 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     ];
 
+    // ========== 1.1 详情弹层文案（按名称索引，与上面的数据一一对应） ==========
+    // 卡片列表只放一句话短描述；点开后需要更具体的信息，因此单独维护一份详情表
+    const detailInfo = {
+        '宽窄巷子': {
+            detail: '三条清代街巷并排：宽巷子看院落门头，窄巷子吃茶点小食，井巷子看砖墙浮雕。傍晚灯亮之后人最多，想拍空镜要赶早。',
+            specs: ['开放：全天（店铺各有营业时间）', '建议游览：1.5–2 小时', '位置：青羊区长顺上街']
+        },
+        '大熊猫繁殖研究基地': {
+            detail: '早上 8 点到 10 点熊猫最活跃，太阳产房与月亮产房是必看的两处。园区依山而建，走完全程约两小时，穿舒适的鞋。',
+            specs: ['开放：07:30–18:00', '建议游览：3 小时', '位置：成华区熊猫大道 1375 号']
+        },
+        '锦里古街': {
+            detail: '紧邻武侯祠的一段仿古街，夜里红灯笼全亮最好看。三大炮、糖油果子都是沿街现做，趁热吃。',
+            specs: ['开放：全天（店铺 10:00–22:00）', '建议游览：1–1.5 小时', '位置：武侯区武侯祠大街 231 号']
+        },
+        '武侯祠博物馆': {
+            detail: '君臣合祀的祠庙，红墙夹道是最热门的机位。三国迷可以留足半天，碑廊与惠陵别错过。',
+            specs: ['开放：08:00–20:00（夏季）', '建议游览：2 小时', '门票：50 元']
+        },
+        '人民公园': {
+            detail: '鹤鸣茶社的竹椅配盖碗茶，是老成都的标准动作；采耳师傅会端着工具巡场，想试可以招手。',
+            specs: ['开放：06:30–22:00', '建议停留：1 小时起', '位置：青羊区少城路 12 号']
+        },
+        '杜甫草堂': {
+            detail: '茅屋故居、竹林与荷池连成一片，雨天反而更出片。从正门进、南门出，动线最顺。',
+            specs: ['开放：08:00–18:30', '建议游览：2 小时', '门票：50 元']
+        },
+        '东郊记忆': {
+            detail: '红光电子管厂旧址改造，红砖厂房、绿皮火车与老烟囱都保留着。展览和 livehouse 常年有活动，去前可查排期。',
+            specs: ['开放：全天（场馆按展期）', '建议游览：2 小时', '位置：成华区建设南支路 4 号']
+        },
+        '春熙路': {
+            detail: '成都最热闹的商圈，IFS 楼顶的爬墙熊猫是固定打卡点。夜里灯带全开，适合散步与拍照。',
+            specs: ['开放：全天', '建议游览：1–2 小时', '交通：地铁 2 / 3 号线春熙路站']
+        },
+        '文殊院': {
+            detail: '闹市里的清代禅院，香火与茶香混在一起。院外一条街的甜水面与素斋都值得一试。',
+            specs: ['开放：08:00–17:00', '建议游览：1 小时', '门票：免费']
+        },
+        '青羊宫': {
+            detail: '成都现存最古老的道观，三清殿前的铜羊被摸得发亮。院中古树成荫，适合慢慢走。',
+            specs: ['开放：08:00–18:00', '建议游览：1 小时', '门票：10 元']
+        },
+        '担担面': {
+            detail: '面条细而筋道，碗底是红油、芽菜、花生碎与肉臊。上桌先拌，把底下的调料翻上来才够味。',
+            specs: ['口味：麻辣鲜香', '分量：一人食', '吃法：拌均匀再吃']
+        },
+        '龙抄手': {
+            detail: '皮薄如纸，清汤用鸡与猪骨吊味，蛋皮丝和葱花提香。配一碟红油，一清一辣刚好。',
+            specs: ['口味：咸鲜清淡', '分量：一碗十只', '搭配：红油味碟']
+        },
+        '赵先生牛肉饼': {
+            detail: '现烤锅盔夹牛肉馅，外层酥到掉渣，咬开有肉汁。出炉即食最佳，放凉会软。',
+            specs: ['口味：酥脆咸香', '分量：一个管饱', '提示：趁热吃']
+        },
+        '灯影牛肉': {
+            detail: '牛肉片薄到透光，麻辣里带回甜，是老成都的伴手礼。开封后建议冷藏，尽快吃完。',
+            specs: ['口味：麻辣回甜', '规格：袋装约 200g', '保存：阴凉干燥']
+        },
+        '甜皮鸭': {
+            detail: '先卤后炸再刷糖，皮脆肉嫩，甜咸之间有一层薄薄的糖壳。冷吃热吃都行，当天吃完最好。',
+            specs: ['口味：咸甜', '规格：半只', '提示：当天食用']
+        },
+        '老成都火锅': {
+            detail: '牛油九宫格，中间格滚、四角格温。毛肚七上八下，鸭肠十秒起锅，黄喉脆得响。',
+            specs: ['口味：牛油麻辣', '人均：约 128 元', '必点：毛肚、鸭肠、黄喉']
+        },
+        '串串香': {
+            detail: '签子论根算，吃完数签结账。干碟是辣椒面加花生碎，蘸着吃更香，最后来一碗冰粉收尾。',
+            specs: ['口味：麻辣', '人均：约 68 元', '吃法：蘸干碟']
+        },
+        '三大炮': {
+            detail: '糯米团摔在铜盘上“当当当”三声，裹黄豆粉、淋红糖。名字就是这么来的，现做现吃。',
+            specs: ['口味：软糯香甜', '分量：一份三个', '提示：现做现吃']
+        },
+        '钟水饺': {
+            detail: '全肉馅不放菜，淋复制红油与蒜泥，甜辣交织。配一碗清汤，解辣又暖胃。',
+            specs: ['口味：甜辣', '分量：一碗十只', '搭配：清汤']
+        },
+        '藕香斋素菜': {
+            detail: '以素仿荤的川菜做法，形似而味清。素烧白、素回锅是招牌，2–3 人点三四道刚好。',
+            specs: ['口味：清鲜', '分量：2–3 人', '推荐：素烧白、素回锅']
+        }
+    };
+
     // ========== 2. 卡片渲染 ==========
     const spotsGrid = document.getElementById('spotsGrid');
     const foodsGrid = document.getElementById('foodsGrid');
@@ -161,6 +246,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
         return `
             <article class="product-card"
+                     role="button"
+                     tabindex="0"
+                     aria-label="查看 ${item.name} 详情"
                      data-name="${item.name}"
                      data-price="${item.price}"
                      data-unit="${item.unit}"
@@ -449,29 +537,149 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     // 事件委托：统一处理所有卡片上的“+”按钮，从卡片 data-* 读出商品写入购物车
+    // 其余区域点击则打开详情弹层（不新增页面，靠 JS 控制显隐）
     document.addEventListener('click', (e) => {
-        const btn = e.target.closest('.product-card__add');
-        if (!btn) return;
-        const card = btn.closest('.product-card');
+        const addBtn = e.target.closest('.product-card__add');
+        if (addBtn) {
+            const card = addBtn.closest('.product-card');
+            if (!card) return;
+
+            addToCart({
+                name: card.dataset.name,
+                price: card.dataset.price,
+                unit: card.dataset.unit,
+                image: card.dataset.image
+            });
+
+            // 按钮反馈：+ 号短暂变成 ✓
+            addBtn.textContent = '✓';
+            addBtn.classList.add('product-card__add--added');
+            setTimeout(() => {
+                addBtn.textContent = '+';
+                addBtn.classList.remove('product-card__add--added');
+            }, 1200);
+
+            showToast(`已将「${card.dataset.name}」加入购物车`);
+            return;
+        }
+
+        const card = e.target.closest('.product-card');
+        if (card) openDetail(card.dataset.name);
+    });
+
+    // 键盘可达：卡片聚焦后回车 / 空格等同点击
+    document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        const card = e.target.closest && e.target.closest('.product-card');
+        if (!card || e.target.closest('.product-card__add')) return;
+        e.preventDefault();
+        openDetail(card.dataset.name);
+    });
+
+    // ========== 5.1 商品详情弹层 ==========
+    const detailModal = document.getElementById('detailModal');
+    const detailImg = document.getElementById('detailImg');
+    const detailTitle = document.getElementById('detailTitle');
+    const detailDesc = document.getElementById('detailDesc');
+    const detailTags = document.getElementById('detailTags');
+    const detailSpecs = document.getElementById('detailSpecs');
+    const detailPrice = document.getElementById('detailPrice');
+    const detailQty = document.getElementById('detailQty');
+    const detailAdd = document.getElementById('detailAdd');
+    const detailClose = document.getElementById('detailClose');
+    let detailCurrent = null; // 当前打开的商品信息
+    let lastTrigger = null;   // 关闭后把焦点还回被点的那张卡片
+
+    function openDetail(name) {
+        if (!detailModal) return;
+        const card = Array.from(document.querySelectorAll('.product-card'))
+            .find((el) => el.dataset.name === name);
         if (!card) return;
 
-        addToCart({
-            name: card.dataset.name,
-            price: card.dataset.price,
-            unit: card.dataset.unit,
-            image: card.dataset.image
+        const info = detailInfo[name] || {};
+        const price = Number(card.dataset.price) || 0;
+        const unit = card.dataset.unit || '件';
+
+        detailCurrent = {
+            name,
+            price,
+            unit,
+            image: card.dataset.image,
+            qty: 1
+        };
+
+        detailImg.src = card.dataset.image;
+        detailImg.alt = name;
+        detailTitle.textContent = name;
+        detailDesc.textContent = info.detail || (card.querySelector('.product-card__desc') || {}).textContent || '';
+        detailTags.innerHTML = Array.from(card.querySelectorAll('.product-card__tag'))
+            .map((tag) => `<span>${tag.textContent}</span>`)
+            .join('');
+        detailSpecs.innerHTML = (info.specs || [])
+            .map((spec) => `<li>${spec}</li>`)
+            .join('');
+        detailPrice.innerHTML = price > 0
+            ? `<small>¥</small>${price}<span>/ ${unit}</span>`
+            : '<span class="detail-modal__free">免费</span>';
+        detailQty.value = 1;
+
+        lastTrigger = card;
+        detailModal.hidden = false;
+        document.body.style.overflow = 'hidden'; // 打开时锁住背景滚动
+        // 焦点移入弹层（面板自身），保证键盘用户不会跑到背后的页面里
+        const panel = detailModal.querySelector('.detail-modal__panel');
+        if (panel) panel.focus();
+    }
+
+    function closeDetail() {
+        if (!detailModal || detailModal.hidden) return;
+        detailModal.hidden = true;
+        document.body.style.overflow = '';
+        detailCurrent = null;
+        if (lastTrigger) {
+            lastTrigger.focus();
+            lastTrigger = null;
+        }
+    }
+
+    if (detailModal) {
+        if (detailClose) detailClose.addEventListener('click', closeDetail);
+        detailModal.addEventListener('click', (e) => {
+            if (e.target.hasAttribute('data-detail-close')) closeDetail();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeDetail();
         });
 
-        // 按钮反馈：+ 号短暂变成 ✓
-        btn.textContent = '✓';
-        btn.classList.add('product-card__add--added');
-        setTimeout(() => {
-            btn.textContent = '+';
-            btn.classList.remove('product-card__add--added');
-        }, 1200);
+        // 数量步进：1–99 之间
+        detailModal.querySelectorAll('.qty__btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const step = Number(btn.dataset.step) || 0;
+                const next = Math.min(99, Math.max(1, (Number(detailQty.value) || 1) + step));
+                detailQty.value = next;
+            });
+        });
+        detailQty.addEventListener('change', () => {
+            detailQty.value = Math.min(99, Math.max(1, Number(detailQty.value) || 1));
+        });
 
-        showToast(`已将「${card.dataset.name}」加入购物车`);
-    });
+        if (detailAdd) {
+            detailAdd.addEventListener('click', () => {
+                if (!detailCurrent) return;
+                const qty = Math.min(99, Math.max(1, Number(detailQty.value) || 1));
+                for (let i = 0; i < qty; i++) {
+                    addToCart({
+                        name: detailCurrent.name,
+                        price: detailCurrent.price,
+                        unit: detailCurrent.unit,
+                        image: detailCurrent.image
+                    });
+                }
+                showToast(`已将 ${qty} 件「${detailCurrent.name}」加入购物车`);
+                closeDetail();
+            });
+        }
+    }
 
     // ========== 6. 页脚二维码图案（Canvas 绘制，仅作视觉示意） ==========
     const qrBox = document.getElementById('qrcodeBox');
