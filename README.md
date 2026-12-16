@@ -7,7 +7,7 @@
 > **源码仓库：** https://github.com/JRQ-art/bashi-xiaoji
 > **在线预览：** https://jrq-art.github.io/bashi-xiaoji/
 
-一个纯手写的静态站点，把成都的非物质文化遗产（蜀锦、蜀绣、银花丝、盖碗茶）与川菜二十四味型、市井小吃组织成可浏览、可筛选、可下单的页面，用青绿、朱橙、宣纸米白三色重建新中式界面。全站不使用任何第三方前端框架。
+一个纯手写的静态站点，把成都的非物质文化遗产（蜀锦、蜀绣、银花丝、盖碗茶）与川菜二十四味型、市井小吃组织成可浏览、可筛选、可下单的页面，用青绿、朱橙、宣纸米白三色把老成都的市井气做成一套安静的册页式界面。全站不使用任何第三方前端框架。
 
 ## 目录结构
 
@@ -20,9 +20,9 @@ sl/
 ├── cart.html           购物车：数量增减、运费、结算与模拟支付
 ├── login.html          登录 / 注册：水墨长卷版式、找回密码弹层
 ├── ai.txt              全部素材提示词记录
-├── images/             28 张配图（含非遗封面、演示视频封面）
+├── images/             29 张配图 + favicon.svg（含非遗封面、演示视频封面）
 ├── css/                style.css / pages.css / auth.css / cart.css
-├── js/                 script.js / pages.js / nav.js / auth.js / cart.js / bgm.js / video.js
+├── js/                 script.js / pages.js / nav.js / auth.js / cart.js / bgm.js / video.js / motion.js
 ├── audio/              ambient.wav（环境音）· lantingxu.mp3（背景音乐，192k）
 └── video/              shuxiu.mp4（非遗短片）· demo.mp4（作品演示录屏）
 ```
@@ -40,7 +40,7 @@ sl/
 | 表单控件 | `login.html`（登录/注册）、`cart.html`（结算）、首页搜索框 |
 | 音频 | `about.html` 环境音 + 全站背景音乐（导航音符按钮） |
 | 视频 | `culture.html` 非遗短片、`about.html` 作品演示 |
-| 动画 | 8 组 `@keyframes` + 100+ 处 `transition` |
+| 动画 | 8 组 `@keyframes` + 100+ 处 `transition`，IntersectionObserver 区块滚动进场 |
 | JavaScript 交互 | 轮播、分类筛选、搜索、商品详情弹层、表单校验、localStorage 购物车与账号 |
 | 无障碍细节 | `:focus-visible` 键盘焦点、`aria-label` / `role="dialog"`、`prefers-reduced-motion` 降级 |
 | 响应式 | 992 / 768 / 480 三档断点，手机端汉堡菜单 |
